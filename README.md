@@ -2,11 +2,11 @@
 
 <div align="center">
 
-![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=F97316&center=true&vCenter=true&width=600&lines=DevOps+Developer;Building+efficient+solutions;SaaS+%7C+Automa%C3%A7%C3%A3o+%7C+Claude+Code+Skills)
+![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=58A6FF&center=true&vCenter=true&width=600&lines=DevOps+Developer;Building+efficient+solutions;SaaS+%7C+Automa%C3%A7%C3%A3o+%7C+Claude+Code+Skills)
 
-<img src="https://komarev.com/ghpvc/?username=Brenollab&style=for-the-badge&color=F97316&label=PROFILE+VIEWS" />
-<img src="https://img.shields.io/github/followers/Brenollab?style=for-the-badge&logo=github&color=F97316" />
-<img src="https://img.shields.io/badge/Brasil-F97316?style=for-the-badge&logo=googlemaps&logoColor=white" />
+<img src="https://komarev.com/ghpvc/?username=Brenollab&style=for-the-badge&color=blueviolet&label=PROFILE+VIEWS" />
+<img src="https://img.shields.io/github/followers/Brenollab?style=for-the-badge&logo=github" />
+<img src="https://img.shields.io/badge/Brasil-58A6FF?style=for-the-badge&logo=googlemaps&logoColor=white" />
 
 </div>
 
@@ -29,7 +29,7 @@ Hoje foco em automação, SaaS e skills para o Claude Code.
 
 <div align="center">
 
-<a href="https://github.com/Brenollab/captacao-Skill"><img src="https://github-readme-stats.vercel.app/api/pin/?username=Brenollab&repo=captacao-Skill&bg_color=0d1117&title_color=F97316&icon_color=F97316&text_color=c9d1d9&hide_border=true" /></a>
+<a href="https://github.com/Brenollab/captacao-Skill"><img src="https://github-readme-stats.vercel.app/api/pin/?username=Brenollab&repo=captacao-Skill&theme=tokyonight&hide_border=true" /></a>
 
 </div>
 
@@ -37,8 +37,8 @@ Hoje foco em automação, SaaS e skills para o Claude Code.
 
 <div align="center">
 
-<img height="170" src="https://github-readme-stats.vercel.app/api?username=Brenollab&show_icons=true&bg_color=0d1117&title_color=F97316&icon_color=F97316&text_color=c9d1d9&hide_border=true" />
-<img height="170" src="https://streak-stats.demolab.com?user=Brenollab&background=0d1117&ring=F97316&fire=F97316&currStreakLabel=F97316&currStreakNum=c9d1d9&sideNums=c9d1d9&sideLabels=c9d1d9&dates=8b949e&hide_border=true" />
+<img height="170" src="https://github-readme-stats.vercel.app/api?username=Brenollab&show_icons=true&theme=tokyonight&hide_border=true" />
+<img height="170" src="https://streak-stats.demolab.com?user=Brenollab&theme=tokyonight&hide_border=true" />
 
 </div>
 
