@@ -2,9 +2,8 @@
 
 <div align="center">
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=58A6FF&center=true&vCenter=true&width=600&lines=DevOps+Developer;Building+efficient+solutions;SaaS+%7C+Automa%C3%A7%C3%A3o+%7C+Claude+Code+Skills;Brewcode+%F0%9F%9A%80)](https://brewcode.pages.dev/)
+![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=58A6FF&center=true&vCenter=true&width=600&lines=DevOps+Developer;Building+efficient+solutions;SaaS+%7C+Automa%C3%A7%C3%A3o+%7C+Claude+Code+Skills)
 
-<a href="https://brewcode.pages.dev/"><img src="https://img.shields.io/badge/Brewcode-Site-58A6FF?style=for-the-badge&logo=cloudflare&logoColor=white" /></a>
 <img src="https://komarev.com/ghpvc/?username=Brenollab&style=for-the-badge&color=blueviolet&label=PROFILE+VIEWS" />
 <img src="https://img.shields.io/github/followers/Brenollab?style=for-the-badge&logo=github" />
 
