@@ -25,13 +25,11 @@ Hoje foco em automação, SaaS e skills para o Claude Code.
 
 </div>
 
-### 🚀 Projeto em destaque
+### 🚀 Projetos
 
-<div align="center">
-
-<a href="https://github.com/Brenollab/captacao-Skill"><img src="https://github-readme-stats.vercel.app/api/pin/?username=Brenollab&repo=captacao-Skill&theme=tokyonight&hide_border=true" /></a>
-
-</div>
+| Projeto | Descrição |
+|---|---|
+| [**captacao-Skill**](https://github.com/Brenollab/captacao-Skill) | Skill do Claude Code que acha sites ruins e manda mensagem no WhatsApp com aprovação |
 
 ### 📊 Stats
 
