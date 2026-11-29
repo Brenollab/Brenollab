@@ -1,4 +1,4 @@
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=12,20,24&height=200&section=header&text=Breno%20DEV&fontSize=60&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=DevOps%20Developer%20%C2%B7%20Brewcode&descAlignY=58" width="100%" alt="header" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=12,20,24&height=200&section=header&text=Breno%20DEV&fontSize=60&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=DevOps%20Developer%20%C2%B7%20Claude&descAlignY=58" width="100%" alt="header" />
 
 <div align="center">
 
@@ -16,7 +16,7 @@
 
 <div align="center">
 
-<img src="https://skillicons.dev/icons?i=js,ts,nodejs,react,tailwind,py,bash,docker,linux,git,github,githubactions,nginx,cloudflare,supabase,postgres&perline=8" />
+<img src="https://skillicons.dev/icons?i=js,ts,nodejs,react,py,linux,git,github,cloudflare,supabase&perline=5" />
 
 </div>
 
@@ -25,9 +25,6 @@
 | Projeto | Descrição |
 |---|---|
 | [**captacao-Skill**](https://github.com/Brenollab/captacao-Skill) | Skill do Claude Code que acha sites ruins e manda mensagem no WhatsApp com aprovação |
-| [**FastFin-SaaS**](https://github.com/Brenollab/FastFin-SaaS) | SaaS financeiro |
-| [**Brewcode-site**](https://github.com/Brenollab/Brewcode-site) | Site da Brewcode |
-| [**Portfolio-sites**](https://github.com/Brenollab/Portfolio-sites) | Portfólio de sites |
 
 ### 📊 Stats
 
