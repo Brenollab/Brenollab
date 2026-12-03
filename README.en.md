@@ -25,7 +25,7 @@ I'm Breno, a DevOps developer and vibecoder from Brazil.<br>I spend most of my t
 
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&duration=1200&color=F59E0B&vCenter=true&width=500&height=30&repeat=false&lines=%24+ls+~%2Fprojects" alt="$ ls ~/projects" />
 
-<a href="https://github.com/Brenollab/captacao-Skill"><img src="assets/projects/captacao-en.svg" width="460" alt="captacao-Skill: Finds businesses with bad websites and pitches them on WhatsApp, but only after I approve each message." /></a>
+<a href="https://github.com/Brenollab/captacao-Skill"><img src="assets/projects/card-captacao-en.svg" width="460" alt="captacao-Skill: Finds businesses with bad websites and pitches them on WhatsApp, but only after I approve each message." /></a>
 
 <br>
 
