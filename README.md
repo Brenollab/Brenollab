@@ -31,8 +31,6 @@ Sou o Breno, DevOps e vibecoder aqui do Brasil.<br>Passo boa parte do tempo auto
 
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&duration=1200&color=F59E0B&vCenter=true&width=500&height=30&repeat=false&lines=%24+cat+stack.txt" alt="$ cat stack.txt" />
 
-<br>
-
 <img src="https://skillicons.dev/icons?i=html,css,js,ts,react,nodejs,py,supabase,cloudflare,vercel,git,github,linux,windows,bash,powershell,vscode,blender,obsidian&perline=10" alt="stack" />
 
 <br><br>
