@@ -25,13 +25,13 @@ Sou o Breno, DevOps e vibecoder aqui do Brasil.<br>Passo boa parte do tempo auto
 
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&duration=1200&color=F59E0B&vCenter=true&width=500&height=30&repeat=false&lines=%24+ls+~%2Fprojetos" alt="$ ls ~/projetos" />
 
-<a href="https://github.com/Brenollab/captacao-Skill"><img src="assets/projects/captacao-pt.svg" width="640" alt="captacao-Skill: Acha empresa com site ruim e manda proposta no WhatsApp, mas só depois que eu aprovo." /></a>
+<a href="https://github.com/Brenollab/captacao-Skill"><img src="assets/projects/captacao-pt.svg" width="460" alt="captacao-Skill: Acha empresa com site ruim e manda proposta no WhatsApp, mas só depois que eu aprovo." /></a>
 
 <br>
 
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&duration=1200&color=F59E0B&vCenter=true&width=500&height=30&repeat=false&lines=%24+cat+stack.txt" alt="$ cat stack.txt" />
 
-<img src="https://skillicons.dev/icons?i=html,css,js,ts,react,nodejs,py,supabase,cloudflare,vercel,git,github,linux,windows,bash,powershell,vscode,blender,obsidian&perline=10" alt="stack" />
+<img src="https://skillicons.dev/icons?i=html,css,js,ts,react,nodejs,py,supabase,cloudflare,git,github,linux,windows,vscode&perline=7" alt="stack" />
 
 <br><br>
 
