@@ -207,7 +207,7 @@ ${on ? `<rect class="bar" x="10" y="${H - 3}" width="${W - 20}" height="2" rx="1
 
 // ---------- rodapé com o mascote do Claude Code andando ----------
 function footer(t) {
-  const W = 900, H = 152, p = 6, ground = 106;
+  const W = 900, H = 130, p = 6, ground = 106;
   // pixel art do mascote: corpo 9x6, olhos, bracinhos e 4 pernas (desenhado olhando pra direita)
   const px = (c, r, fill = C.claude, h = p) => `<rect x="${c * p}" y="${r * p}" width="${p}" height="${h}" fill="${fill}"/>`;
   let body = '';
@@ -239,7 +239,6 @@ function footer(t) {
 <rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="14" fill="${C.bg}" stroke="${C.line}"/>
 <text x="${W / 2}" y="40" text-anchor="middle" font-size="13" fill="${C.muted}">${t.made} <tspan fill="${C.claude}">Claude Code</tspan></text>
 <line x1="28" y1="${ground + 0.5}" x2="${W - 28}" y2="${ground + 0.5}" stroke="#27272a" stroke-dasharray="2 6"/>
-<text x="${W / 2}" y="${ground + 30}" text-anchor="middle" font-family="${MONO}" font-size="12" fill="${C.muted}"><tspan fill="${C.green}">↗</tspan> brewcode.pages.dev</text>
 <g class="move"><g class="face" shape-rendering="crispEdges">
   <rect class="dust" x="${p}" y="${bh - 4}" width="4" height="4" fill="#3f3f46"/>
   <rect class="dust" style="animation-delay:-${cyc / 2}s" x="${p}" y="${bh - 4}" width="3" height="3" fill="#3f3f46"/>
@@ -282,7 +281,7 @@ ${flags}
   <img alt="snake" src="${snake}-dark.svg" width="100%" />
 </picture>
 
-<a href="https://brewcode.pages.dev/"><img src="assets/footer-${l}.svg" width="100%" alt="${t.made} Claude Code · brewcode.pages.dev" /></a>
+<img src="assets/mascot-${l}.svg" width="100%" alt="${t.made} Claude Code" />
 
 </div>
 `;
@@ -293,7 +292,7 @@ for (const l of Object.keys(T)) {
   out(`stack-${l}.svg`, stack(T[l]));
   out(`card-captacao-${l}.svg`, card('captacao-Skill', T[l].captacao, 'JavaScript', '#f1e05a', 'skill'));
   out(`card-now-${l}.svg`, now(T[l]));
-  out(`footer-${l}.svg`, footer(T[l]));
+  out(`mascot-${l}.svg`, footer(T[l]));
   out(`flag-${l}.svg`, flag(l, false));
   out(`flag-${l}-on.svg`, flag(l, true));
   fs.writeFileSync(path.join(__dirname, '..', T[l].readme), readme(l));

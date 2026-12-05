@@ -20,6 +20,6 @@
   <img alt="snake" src="https://raw.githubusercontent.com/Brenollab/Brenollab/output/github-snake-dark.svg" width="100%" />
 </picture>
 
-<a href="https://brewcode.pages.dev/"><img src="assets/footer-pt.svg" width="100%" alt="feito com Claude Code · brewcode.pages.dev" /></a>
+<img src="assets/mascot-pt.svg" width="100%" alt="feito com Claude Code" />
 
 </div>
