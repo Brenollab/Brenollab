@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="156" viewBox="0 0 900 156" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<style>
+  .chip{opacity:0;animation:up .6s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+<rect x=".5" y=".5" width="899" height="155" rx="14" fill="#0a0a0a" stroke="#1f1f1f"/>
+<text x="28" y="38" font-size="11" letter-spacing="2" fill="#71717a">CORE TECHNOLOGIES</text>
+<g class="chip" style="animation-delay:0.1s">
+  <rect x="28" y="58" width="110" height="30" rx="15" fill="#111111" stroke="#27272a"/>
+  <circle cx="43" cy="73" r="4" fill="#f1e05a"/>
+  <text x="54" y="77.5" font-size="13" fill="#d4d4d8">JavaScript</text></g><g class="chip" style="animation-delay:0.16s">
+  <rect x="148" y="58" width="110" height="30" rx="15" fill="#111111" stroke="#27272a"/>
+  <circle cx="163" cy="73" r="4" fill="#3178c6"/>
+  <text x="174" y="77.5" font-size="13" fill="#d4d4d8">TypeScript</text></g><g class="chip" style="animation-delay:0.22s">
+  <rect x="268" y="58" width="87.19999999999999" height="30" rx="15" fill="#111111" stroke="#27272a"/>
+  <circle cx="283" cy="73" r="4" fill="#5fa04e"/>
+  <text x="294" y="77.5" font-size="13" fill="#d4d4d8">Node.js</text></g><g class="chip" style="animation-delay:0.28s">
+  <rect x="365.2" y="58" width="72" height="30" rx="15" fill="#111111" stroke="#27272a"/>
+  <circle cx="380.2" cy="73" r="4" fill="#61dafb"/>
+  <text x="391.2" y="77.5" font-size="13" fill="#d4d4d8">React</text></g><g class="chip" style="animation-delay:0.33999999999999997s">
+  <rect x="447.2" y="58" width="79.6" height="30" rx="15" fill="#111111" stroke="#27272a"/>
+  <circle cx="462.2" cy="73" r="4" fill="#3572a5"/>
+  <text x="473.2" y="77.5" font-size="13" fill="#d4d4d8">Python</text></g><g class="chip" style="animation-delay:0.4s">
+  <rect x="536.8" y="58" width="49.2" height="30" rx="15" fill="#111111" stroke="#27272a"/>
+  <circle cx="551.8" cy="73" r="4" fill="#a371f7"/>
+  <text x="562.8" y="77.5" font-size="13" fill="#d4d4d8">C#</text></g><g class="chip" style="animation-delay:0.45999999999999996s">
+  <rect x="596" y="58" width="72" height="30" rx="15" fill="#111111" stroke="#27272a"/>
+  <circle cx="611" cy="73" r="4" fill="#89e051"/>
+  <text x="622" y="77.5" font-size="13" fill="#d4d4d8">Shell</text></g><g class="chip" style="animation-delay:0.52s">
+  <rect x="678" y="58" width="72" height="30" rx="15" fill="#111111" stroke="#27272a"/>
+  <circle cx="693" cy="73" r="4" fill="#e5e5e5"/>
+  <text x="704" y="77.5" font-size="13" fill="#d4d4d8">Linux</text></g><g class="chip" style="animation-delay:0.58s">
+  <rect x="760" y="58" width="56.8" height="30" rx="15" fill="#111111" stroke="#27272a"/>
+  <circle cx="775" cy="73" r="4" fill="#f05032"/>
+  <text x="786" y="77.5" font-size="13" fill="#d4d4d8">Git</text></g><g class="chip" style="animation-delay:0.64s">
+  <rect x="28" y="98" width="94.8" height="30" rx="15" fill="#111111" stroke="#27272a"/>
+  <circle cx="43" cy="113" r="4" fill="#3ecf8e"/>
+  <text x="54" y="117.5" font-size="13" fill="#d4d4d8">Supabase</text></g><g class="chip" style="animation-delay:0.7s">
+  <rect x="132.8" y="98" width="110" height="30" rx="15" fill="#111111" stroke="#27272a"/>
+  <circle cx="147.8" cy="113" r="4" fill="#f38020"/>
+  <text x="158.8" y="117.5" font-size="13" fill="#d4d4d8">Cloudflare</text></g><g class="chip" style="animation-delay:0.7599999999999999s">
+  <rect x="252.8" y="98" width="117.6" height="30" rx="15" fill="#111111" stroke="#27272a"/>
+  <circle cx="267.8" cy="113" r="4" fill="#d97757"/>
+  <text x="278.8" y="117.5" font-size="13" fill="#d4d4d8">Claude Code</text></g>
+</svg>

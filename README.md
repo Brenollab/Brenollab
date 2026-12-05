@@ -1,51 +1,20 @@
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:F59E0B,100:EA580C&height=200&section=header&text=Breno%20DEV&fontSize=60&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=DevOps%20Developer%20%C2%B7%20Claude&descAlignY=58" width="100%" alt="header" />
-
 <div align="center">
 
-![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=58A6FF&center=true&vCenter=true&width=600&lines=DevOps+Developer;Building+efficient+solutions;SaaS+%7C+Automa%C3%A7%C3%A3o+%7C+Claude+Code+Skills)
+<img src="assets/header.svg" width="100%" alt="Breno DEV — DevOps Developer" />
 
-<img src="https://komarev.com/ghpvc/?username=Brenollab&style=for-the-badge&color=blueviolet&label=PROFILE+VIEWS" />
-<img src="https://img.shields.io/github/followers/Brenollab?style=for-the-badge&logo=github" />
-<img src="https://img.shields.io/badge/Brasil-58A6FF?style=for-the-badge&logo=googlemaps&logoColor=white" />
+<img src="assets/stack.svg" width="100%" alt="JavaScript, TypeScript, Node.js, React, Python, C#, Shell, Linux, Git, Supabase, Cloudflare, Claude Code" />
 
-</div>
+<a href="https://github.com/Brenollab/captacao-Skill"><img src="assets/card-captacao.svg" width="49%" alt="captacao-Skill" /></a>
+<a href="https://brewcode.pages.dev/"><img src="assets/card-brewcode.svg" width="49%" alt="brewcode" /></a>
 
----
-
-### 👋 Sobre mim
-
-DevOps Developer apaixonado por tecnologia e por construir soluções eficientes.
-Hoje foco em automação, SaaS e skills para o Claude Code.
-
-### 🛠️ Stack
-
-<div align="center">
-
-<img src="https://skillicons.dev/icons?i=js,ts,nodejs,react,py,linux,git,github,cloudflare,supabase&perline=5" />
-
-</div>
-
-### 🚀 Projetos
-
-| Projeto | Descrição |
-|---|---|
-| [**captacao-Skill**](https://github.com/Brenollab/captacao-Skill) | Skill do Claude Code que acha sites ruins e manda mensagem no WhatsApp com aprovação |
-
-### 📊 Stats
-
-<div align="center">
-
-<img height="170" src="https://github-readme-stats.vercel.app/api?username=Brenollab&show_icons=true&theme=tokyonight&hide_border=true" />
-<img height="170" src="https://streak-stats.demolab.com?user=Brenollab&theme=tokyonight&hide_border=true" />
-
-</div>
-
-### 🐍 Contribuições
+<img src="https://streak-stats.demolab.com?user=Brenollab&background=0a0a0a&border=1f1f1f&stroke=1f1f1f&ring=22c55e&fire=22c55e&currStreakNum=fafafa&sideNums=fafafa&currStreakLabel=22c55e&sideLabels=a1a1aa&dates=71717a&border_radius=14&date_format=j%20M%5B%20Y%5D" alt="streak" />
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Brenollab/Brenollab/output/github-snake-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Brenollab/Brenollab/output/github-snake.svg" />
-  <img alt="snake" src="https://raw.githubusercontent.com/Brenollab/Brenollab/output/github-snake-dark.svg" />
+  <img alt="snake" src="https://raw.githubusercontent.com/Brenollab/Brenollab/output/github-snake-dark.svg" width="100%" />
 </picture>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:F59E0B,100:EA580C&height=100&section=footer" width="100%" alt="footer" />
+<sub><a href="https://brewcode.pages.dev/">brewcode.pages.dev</a> &nbsp;·&nbsp; <img src="https://komarev.com/ghpvc/?username=Brenollab&style=flat-square&color=22c55e&label=views" alt="views" align="center" /></sub>
+
+</div>
