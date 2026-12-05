@@ -1,6 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="132" height="34" viewBox="0 0 132 34" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="30" viewBox="0 0 64 30" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Consolas, Menlo, monospace">
+<style>.bar{transform-origin:32px 0;animation:bar .6s cubic-bezier(.2,.7,.2,1) .2s both}@keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}</style>
 <defs><clipPath id="f"><rect width="22" height="15" rx="3"/></clipPath></defs>
-<rect x=".5" y=".5" width="131" height="33" rx="17" fill="#0a0a0a" stroke="#27272a"/>
-<g transform="translate(14 9.5)" clip-path="url(#f)"><rect width="22" height="15" fill="#fff"/><rect y="0.00" width="22" height="1.15" fill="#b22234"/><rect y="2.31" width="22" height="1.15" fill="#b22234"/><rect y="4.62" width="22" height="1.15" fill="#b22234"/><rect y="6.92" width="22" height="1.15" fill="#b22234"/><rect y="9.23" width="22" height="1.15" fill="#b22234"/><rect y="11.54" width="22" height="1.15" fill="#b22234"/><rect y="13.85" width="22" height="1.15" fill="#b22234"/><rect width="9.5" height="8.1" fill="#3c3b6e"/><circle cx="2" cy="2" r=".6" fill="#fff"/><circle cx="5" cy="2" r=".6" fill="#fff"/><circle cx="8" cy="2" r=".6" fill="#fff"/><circle cx="3.5" cy="4" r=".6" fill="#fff"/><circle cx="6.5" cy="4" r=".6" fill="#fff"/><circle cx="2" cy="6" r=".6" fill="#fff"/><circle cx="5" cy="6" r=".6" fill="#fff"/><circle cx="8" cy="6" r=".6" fill="#fff"/></g>
-<text x="46" y="21.5" font-size="13" fill="#71717a">English</text>
+<g opacity="0.4">
+  <g transform="translate(10 8.25) scale(.9)" clip-path="url(#f)"><rect width="22" height="15" fill="#fff"/><rect y="0.00" width="22" height="1.15" fill="#b22234"/><rect y="2.31" width="22" height="1.15" fill="#b22234"/><rect y="4.62" width="22" height="1.15" fill="#b22234"/><rect y="6.92" width="22" height="1.15" fill="#b22234"/><rect y="9.23" width="22" height="1.15" fill="#b22234"/><rect y="11.54" width="22" height="1.15" fill="#b22234"/><rect y="13.85" width="22" height="1.15" fill="#b22234"/><rect width="9.5" height="8.1" fill="#3c3b6e"/><circle cx="2" cy="2" r=".6" fill="#fff"/><circle cx="5" cy="2" r=".6" fill="#fff"/><circle cx="8" cy="2" r=".6" fill="#fff"/><circle cx="3.5" cy="4" r=".6" fill="#fff"/><circle cx="6.5" cy="4" r=".6" fill="#fff"/><circle cx="2" cy="6" r=".6" fill="#fff"/><circle cx="5" cy="6" r=".6" fill="#fff"/><circle cx="8" cy="6" r=".6" fill="#fff"/></g>
+  <text x="36" y="18.5" font-size="12" font-weight="600" letter-spacing="1" fill="#71717a">EN</text>
+</g>
+
 </svg>

@@ -1,6 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="132" height="34" viewBox="0 0 132 34" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="30" viewBox="0 0 64 30" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Consolas, Menlo, monospace">
+<style>.bar{transform-origin:32px 0;animation:bar .6s cubic-bezier(.2,.7,.2,1) .2s both}@keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}</style>
 <defs><clipPath id="f"><rect width="22" height="15" rx="3"/></clipPath></defs>
-<rect x=".5" y=".5" width="131" height="33" rx="17" fill="#111111" stroke="#22c55e"/>
-<g transform="translate(14 9.5)" clip-path="url(#f)"><rect width="22" height="15" fill="#aa151b"/><rect y="3.75" width="22" height="7.5" fill="#f1bf00"/></g>
-<text x="46" y="21.5" font-size="13" fill="#fafafa">Español</text>
+<g opacity="1">
+  <g transform="translate(10 8.25) scale(.9)" clip-path="url(#f)"><rect width="22" height="15" fill="#aa151b"/><rect y="3.75" width="22" height="7.5" fill="#f1bf00"/></g>
+  <text x="36" y="18.5" font-size="12" font-weight="600" letter-spacing="1" fill="#fafafa">ES</text>
+</g>
+<rect class="bar" x="10" y="27" width="44" height="2" rx="1" fill="#22c55e"/>
 </svg>

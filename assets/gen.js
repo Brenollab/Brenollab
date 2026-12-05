@@ -192,47 +192,64 @@ const FLAGS = {
   es: `<rect width="22" height="15" fill="#aa151b"/><rect y="3.75" width="22" height="7.5" fill="#f1bf00"/>`,
 };
 function flag(l, on) {
-  const W = 132, H = 34;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="${SANS}">
+  // seletor seco: bandeira + sigla; ativo ganha traço verde embaixo, inativo fica apagado
+  const W = 64, H = 30, code = l === 'pt' ? 'PT' : l.toUpperCase();
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="${MONO}">
+<style>.bar{transform-origin:${W / 2}px 0;animation:bar .6s cubic-bezier(.2,.7,.2,1) .2s both}@keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}</style>
 <defs><clipPath id="f"><rect width="22" height="15" rx="3"/></clipPath></defs>
-<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="${H / 2}" fill="${on ? '#111111' : C.bg}" stroke="${on ? C.green : '#27272a'}"/>
-<g transform="translate(14 9.5)" clip-path="url(#f)">${FLAGS[l]}</g>
-<text x="46" y="21.5" font-size="13" fill="${on ? C.text : C.muted}">${T[l].name}</text>
+<g opacity="${on ? 1 : 0.4}">
+  <g transform="translate(10 8.25) scale(.9)" clip-path="url(#f)">${FLAGS[l]}</g>
+  <text x="36" y="18.5" font-size="12" font-weight="600" letter-spacing="1" fill="${on ? C.text : C.muted}">${code}</text>
+</g>
+${on ? `<rect class="bar" x="10" y="${H - 3}" width="${W - 20}" height="2" rx="1" fill="${C.green}"/>` : ''}
 </svg>`;
 }
 
 // ---------- rodapé com o mascote do Claude Code andando ----------
 function footer(t) {
-  const W = 900, H = 140, p = 6, ground = 116;
-  // pixel art do mascote: corpo 9x6, olhos, bracinhos e 4 pernas
-  const px = (c, r, fill = C.claude) => `<rect x="${c * p}" y="${r * p}" width="${p}" height="${p}" fill="${fill}"/>`;
+  const W = 900, H = 152, p = 6, ground = 106;
+  // pixel art do mascote: corpo 9x6, olhos, bracinhos e 4 pernas (desenhado olhando pra direita)
+  const px = (c, r, fill = C.claude, h = p) => `<rect x="${c * p}" y="${r * p}" width="${p}" height="${h}" fill="${fill}"/>`;
   let body = '';
   for (let r = 0; r < 6; r++) for (let c = 1; c <= 9; c++) body += px(c, r);
-  body += px(0, 2) + px(0, 3) + px(10, 2) + px(10, 3);
-  const eyes = px(3, 1, '#000') + px(3, 2, '#000') + px(7, 1, '#000') + px(7, 2, '#000');
-  const legs = cs => cs.map(c => px(c, 6)).join('');
-  const bh = 7 * p, bw = 11 * p;
+  // olhos meio pixel pra frente: ele olha pra onde anda
+  const eyes = [3, 7].map(c => `<rect x="${c * p + p / 2}" y="${p}" width="${p}" height="${2 * p}" fill="#000"/>`).join('');
+  // perna começa dentro do corpo pra não abrir buraco quando o corpo sobe
+  const leg = c => `<rect x="${c * p}" y="${5 * p}" width="${p}" height="${2 * p}" fill="${C.claude}"/>`;
+  const bh = 7 * p, bw = 11 * p, x0 = 40, x1 = W - 40 - bw, cyc = 0.44, dur = 22;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="${SANS}">
 <style>
-  .walk{animation:walk 14s ease-in-out infinite alternate}
-  @keyframes walk{from{transform:translate(40px,${ground - bh}px)}to{transform:translate(${W - 40 - bw}px,${ground - bh}px)}}
-  .bob{animation:bob .5s steps(1) infinite}
-  @keyframes bob{50%{transform:translateY(-${p / 2}px)}}
-  .la{animation:step .5s steps(1) infinite} .lb{animation:step .5s steps(1) infinite reverse}
-  @keyframes step{50%{opacity:0}}
-  .eye{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
-  @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.15)}}
+  .move{animation:move ${dur}s linear infinite}
+  @keyframes move{0%,100%{transform:translate(${x0}px,${ground - bh}px)}50%{transform:translate(${x1}px,${ground - bh}px)}}
+  .face{transform-origin:${bw / 2}px 0;animation:face ${dur}s steps(1) infinite}
+  @keyframes face{0%{transform:scaleX(1)}50%{transform:scaleX(-1)}}
+  .bob{animation:bob ${cyc / 2}s steps(1) infinite}
+  @keyframes bob{50%{transform:translateY(-3px)}}
+  .la,.lb{animation:stride ${cyc}s steps(1) infinite} .lb{animation-delay:-${cyc / 2}s}
+  @keyframes stride{0%{transform:translate(-2px,0)}25%{transform:translate(0,-4px)}50%{transform:translate(3px,0)}75%{transform:translate(1px,0)}}
+  .aa,.ab{animation:arm ${cyc}s steps(1) infinite} .ab{animation-delay:-${cyc / 2}s}
+  @keyframes arm{50%{transform:translateY(-3px)}}
+  .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+  @keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.15)}}
+  .dust{opacity:0;animation:dust ${cyc}s ease-out infinite}
+  @keyframes dust{0%{opacity:.7;transform:translate(0,0)}100%{opacity:0;transform:translate(-12px,-7px)}}
   .sp{animation:sp 2.4s ease-in-out infinite}
   @keyframes sp{0%,100%{opacity:0;transform:translateY(0)}50%{opacity:1;transform:translateY(-6px)}}
 </style>
 <rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="14" fill="${C.bg}" stroke="${C.line}"/>
-<text x="${W / 2}" y="46" text-anchor="middle" font-size="13" fill="${C.muted}">${t.made} <tspan fill="${C.claude}">Claude Code</tspan>  ·  brewcode.pages.dev</text>
+<text x="${W / 2}" y="40" text-anchor="middle" font-size="13" fill="${C.muted}">${t.made} <tspan fill="${C.claude}">Claude Code</tspan></text>
 <line x1="28" y1="${ground + 0.5}" x2="${W - 28}" y2="${ground + 0.5}" stroke="#27272a" stroke-dasharray="2 6"/>
-<g class="walk"><g class="bob" shape-rendering="crispEdges">
-  ${body}
-  <g class="eye">${eyes}</g>
-  <g class="la">${legs([2, 8])}</g><g class="lb">${legs([4, 6])}</g>
-  <text class="sp" x="${bw + 2}" y="-2" font-size="12" fill="${C.claude}">✦</text>
+<text x="${W / 2}" y="${ground + 30}" text-anchor="middle" font-family="${MONO}" font-size="12" fill="${C.muted}"><tspan fill="${C.green}">↗</tspan> brewcode.pages.dev</text>
+<g class="move"><g class="face" shape-rendering="crispEdges">
+  <rect class="dust" x="${p}" y="${bh - 4}" width="4" height="4" fill="#3f3f46"/>
+  <rect class="dust" style="animation-delay:-${cyc / 2}s" x="${p}" y="${bh - 4}" width="3" height="3" fill="#3f3f46"/>
+  <g class="la">${leg(2)}${leg(6)}</g><g class="lb">${leg(4)}${leg(8)}</g>
+  <g class="bob">
+    <g class="aa">${px(0, 2, C.claude, 2 * p)}</g><g class="ab">${px(10, 2, C.claude, 2 * p)}</g>
+    ${body}
+    <g class="eye">${eyes}</g>
+    <text class="sp" x="${bw + 2}" y="-2" font-size="12" fill="${C.claude}">✦</text>
+  </g>
 </g></g>
 </svg>`;
 }
