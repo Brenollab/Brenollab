@@ -1,22 +1,52 @@
-// Gera os SVGs animados do perfil. Rodar: node assets/gen.js
+// Gera os SVGs animados do perfil e os 3 READMEs (pt, en, es). Rodar: node assets/gen.js
 const fs = require('fs');
 const path = require('path');
 const out = (f, s) => fs.writeFileSync(path.join(__dirname, f), s);
 
-const C = { bg: '#0a0a0a', line: '#1f1f1f', text: '#fafafa', muted: '#71717a', green: '#22c55e' };
+const C = { bg: '#0a0a0a', line: '#1f1f1f', text: '#fafafa', muted: '#71717a', green: '#22c55e', claude: '#d97757' };
 const SANS = "Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif";
 const MONO = "ui-monospace, SFMono-Regular, 'JetBrains Mono', Consolas, Menlo, monospace";
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const UP = '@keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}';
 
-// pseudo-aleatório fixo: o SVG sai igual a cada geração
-let seed = 7;
-const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+// ---------- textos por idioma ----------
+const T = {
+  pt: {
+    name: 'Português', readme: 'README.md', streak: 'pt_BR',
+    bio: ['Sou DevOps Developer, apaixonado por tecnologia', 'e por construir soluções eficientes.'],
+    typing: ['devops developer', 'construindo SaaS & automações', 'skills pro claude code', 'web @ brewcode'],
+    stack: 'TECNOLOGIAS',
+    captacao: 'Skill do Claude Code que acha sites ruins e manda mensagem no WhatsApp com aprovação.',
+    now: [['role', 'DevOps Developer'], ['building', 'SaaS & automações'], ['crew', 'BrewCode — sites e SEO'], ['based', 'Brasil · UTC-3']],
+    made: 'feito com',
+  },
+  en: {
+    name: 'English', readme: 'README.en.md', streak: 'en',
+    bio: ['I am a DevOps Developer, passionate about technology', 'and building efficient solutions.'],
+    typing: ['devops developer', 'building SaaS & automations', 'claude code skills', 'web @ brewcode'],
+    stack: 'CORE TECHNOLOGIES',
+    captacao: 'Claude Code skill that finds bad websites and sends WhatsApp messages with approval.',
+    now: [['role', 'DevOps Developer'], ['building', 'SaaS & automations'], ['crew', 'BrewCode — websites & SEO'], ['based', 'Brazil · UTC-3']],
+    made: 'made with',
+  },
+  es: {
+    name: 'Español', readme: 'README.es.md', streak: 'es',
+    bio: ['Soy DevOps Developer, apasionado por la tecnología', 'y por crear soluciones eficientes.'],
+    typing: ['devops developer', 'creando SaaS & automatizaciones', 'skills para claude code', 'web @ brewcode'],
+    stack: 'TECNOLOGÍAS',
+    captacao: 'Skill de Claude Code que encuentra sitios web malos y envía mensajes por WhatsApp con aprobación.',
+    now: [['role', 'DevOps Developer'], ['building', 'SaaS & automatizaciones'], ['crew', 'BrewCode — sitios y SEO'], ['based', 'Brasil · UTC-3']],
+    made: 'hecho con',
+  },
+};
 
 // ---------- header ----------
-function header() {
-  const W = 900, H = 240;
-  const lines = ['devops developer', 'building SaaS & automations', 'claude code skills', 'web @ brewcode'];
-  const slot = 4, total = slot * lines.length, cw = 10.8, tx = 76, ty = 190;
+function header(t) {
+  let seed = 7; // pseudo-aleatório fixo: o grid sai igual a cada geração
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const W = 900, H = 260;
+  const lines = t.typing;
+  const slot = 4, total = slot * lines.length, cw = 10.8, tx = 76, ty = 224;
   const typing = lines.map((l, i) => {
     const n = l.length, full = n * cw;
     // digita até 40% do slot, segura, apaga até 85%
@@ -32,7 +62,7 @@ function header() {
   }).join('\n');
 
   const levels = ['#161b22', '#0e4429', '#006d32', '#26a641', '#39d353'];
-  const cols = 17, rows = 7, s = 13, g = 4, gx = W - 40 - cols * (s + g) + g, gy = (H - rows * (s + g) + g) / 2;
+  const cols = 14, rows = 7, s = 13, g = 4, gx = W - 44 - cols * (s + g) + g, gy = (H - rows * (s + g) + g) / 2;
   let cells = '';
   for (let c = 0; c < cols; c++) for (let r = 0; r < rows; r++) {
     const lv = Math.min(4, Math.floor(rnd() ** 1.6 * 5));
@@ -44,7 +74,7 @@ function header() {
 <style>
   .sans{font-family:${SANS}} .mono{font-family:${MONO};font-size:18px;fill:${C.text}}
   .up{opacity:0;animation:up .8s cubic-bezier(.2,.7,.2,1) forwards}
-  @keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  ${UP}
   .cell{opacity:0;animation:fade .5s ease-out forwards}
   .tw{animation:fade .5s ease-out forwards,tw 3s ease-in-out infinite}
   @keyframes fade{to{opacity:1}}
@@ -65,22 +95,22 @@ function header() {
   <g clip-path="url(#pill)"><rect x="-60" y="46" width="60" height="28" fill="url(#sh)">
     <animate attributeName="x" values="-60;-60;250" keyTimes="0;.55;1" dur="4s" repeatCount="indefinite"/></rect></g>
 </g>
-<text x="56" y="132" class="sans up" style="animation-delay:.15s" font-size="54" font-weight="700" fill="${C.text}" letter-spacing="-1.5">Breno DEV</text>
-<text x="58" y="158" class="sans up" style="animation-delay:.3s" font-size="15" fill="${C.muted}">DevOps Developer — tecnologia e soluções eficientes</text>
-<text x="56" y="${ty}" class="mono" fill="${C.green}" style="fill:${C.green}">$</text>
+<text x="56" y="130" class="sans up" style="animation-delay:.15s" font-size="54" font-weight="700" fill="${C.text}" letter-spacing="-1.5">Breno DEV</text>
+${t.bio.map((l, i) => `<text x="58" y="${162 + i * 22}" class="sans up" style="animation-delay:${0.3 + i * 0.1}s" font-size="15" fill="#a1a1aa">${esc(l)}</text>`).join('\n')}
+<text x="56" y="${ty}" class="mono" style="fill:${C.green}">$</text>
 ${typing}
 ${cells}
 </svg>`;
 }
 
 // ---------- stack ----------
-function stack() {
+function stack(t) {
   // logos: simple-icons (CC0), em assets/icons
   const items = [
     ['JavaScript', 'javascript', '#f7df1e'], ['TypeScript', 'typescript', '#3178c6'], ['Node.js', 'nodedotjs', '#5fa04e'],
     ['React', 'react', '#61dafb'], ['Python', 'python', '#3776ab'], ['C#', 'csharp', '#a371f7'], ['Shell', 'gnubash', '#4eaa25'],
     ['Linux', 'linux', '#e5e5e5'], ['Git', 'git', '#f05032'], ['Supabase', 'supabase', '#3ecf8e'], ['Cloudflare', 'cloudflare', '#f38020'],
-    ['Claude Code', 'claude', '#d97757'], ['Codex', 'openai', '#e5e5e5'],
+    ['Claude Code', 'claude', C.claude], ['Codex', 'openai', '#e5e5e5'],
   ];
   const icon = slug => fs.readFileSync(path.join(__dirname, 'icons', slug + '.svg'), 'utf8').match(/ d="([^"]+)"/)[1];
   const W = 900, pad = 28, cols = 7, gap = 10, h = 92, top = 56;
@@ -99,12 +129,12 @@ function stack() {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="${SANS}">
 <style>
   .tile{opacity:0;animation:up .6s cubic-bezier(.2,.7,.2,1) forwards}
-  @keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  ${UP}
   .hi{stroke-opacity:0;animation:hi ${(items.length * step).toFixed(1)}s ease-in-out infinite}
   @keyframes hi{0%,100%{stroke-opacity:0}4%{stroke-opacity:.9}14%{stroke-opacity:0}}
 </style>
 <rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="14" fill="${C.bg}" stroke="${C.line}"/>
-<text x="${pad}" y="38" font-size="11" letter-spacing="2" fill="${C.muted}">CORE TECHNOLOGIES</text>
+<text x="${pad}" y="38" font-size="11" letter-spacing="2" fill="${C.muted}">${t.stack}</text>
 ${tiles}
 </svg>`;
 }
@@ -117,7 +147,7 @@ function card(name, desc, lang, langColor, tag) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="${SANS}">
 <style>
   .in{opacity:0;animation:up .7s cubic-bezier(.2,.7,.2,1) .1s forwards}
-  @keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  ${UP}
   .glow{animation:glow 4s ease-in-out infinite}
   @keyframes glow{0%,100%{stroke-opacity:.15}50%{stroke-opacity:.6}}
 </style>
@@ -135,13 +165,12 @@ function card(name, desc, lang, langColor, tag) {
 }
 
 // ---------- card de info (~/now) ----------
-function now() {
-  const W = 440, H = 140;
-  const rows = [['role', 'DevOps Developer'], ['building', 'SaaS & automações'], ['crew', 'BrewCode — sites e SEO'], ['based', 'Brasil · UTC-3']];
+function now(t) {
+  const W = 440, H = 140, rows = t.now;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="${MONO}">
 <style>
-  .r{opacity:0;animation:up .5s cubic-bezier(.2,.7,.2,1) forwards}
-  @keyframes up{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+  .r{opacity:0;animation:in .5s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes in{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
   .cur{animation:blink 1s steps(1) infinite}
   @keyframes blink{50%{opacity:0}}
   .glow{animation:glow 4s ease-in-out infinite}
@@ -156,8 +185,100 @@ ${rows.map(([k, v], i) => `<g class="r" style="animation-delay:${0.2 + i * 0.15}
 </svg>`;
 }
 
-out('header.svg', header());
-out('stack.svg', stack());
-out('card-captacao.svg', card('captacao-Skill', 'Skill do Claude Code que acha sites ruins e manda mensagem no WhatsApp com aprovação.', 'JavaScript', '#f1e05a', 'skill'));
-out('card-now.svg', now());
+// ---------- bandeira (seletor de idioma) ----------
+const FLAGS = {
+  pt: `<rect width="22" height="15" fill="#009c3b"/><path d="M11 1.8 20.2 7.5 11 13.2 1.8 7.5z" fill="#ffdf00"/><circle cx="11" cy="7.5" r="3.4" fill="#002776"/>`,
+  en: `<rect width="22" height="15" fill="#fff"/>${[0, 2, 4, 6, 8, 10, 12].map(k => `<rect y="${(k * 15 / 13).toFixed(2)}" width="22" height="${(15 / 13).toFixed(2)}" fill="#b22234"/>`).join('')}<rect width="9.5" height="8.1" fill="#3c3b6e"/>${[[2, 2], [5, 2], [8, 2], [3.5, 4], [6.5, 4], [2, 6], [5, 6], [8, 6]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r=".6" fill="#fff"/>`).join('')}`,
+  es: `<rect width="22" height="15" fill="#aa151b"/><rect y="3.75" width="22" height="7.5" fill="#f1bf00"/>`,
+};
+function flag(l, on) {
+  const W = 132, H = 34;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="${SANS}">
+<defs><clipPath id="f"><rect width="22" height="15" rx="3"/></clipPath></defs>
+<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="${H / 2}" fill="${on ? '#111111' : C.bg}" stroke="${on ? C.green : '#27272a'}"/>
+<g transform="translate(14 9.5)" clip-path="url(#f)">${FLAGS[l]}</g>
+<text x="46" y="21.5" font-size="13" fill="${on ? C.text : C.muted}">${T[l].name}</text>
+</svg>`;
+}
+
+// ---------- rodapé com o mascote do Claude Code andando ----------
+function footer(t) {
+  const W = 900, H = 140, p = 6, ground = 116;
+  // pixel art do mascote: corpo 9x6, olhos, bracinhos e 4 pernas
+  const px = (c, r, fill = C.claude) => `<rect x="${c * p}" y="${r * p}" width="${p}" height="${p}" fill="${fill}"/>`;
+  let body = '';
+  for (let r = 0; r < 6; r++) for (let c = 1; c <= 9; c++) body += px(c, r);
+  body += px(0, 2) + px(0, 3) + px(10, 2) + px(10, 3);
+  const eyes = px(3, 1, '#000') + px(3, 2, '#000') + px(7, 1, '#000') + px(7, 2, '#000');
+  const legs = cs => cs.map(c => px(c, 6)).join('');
+  const bh = 7 * p, bw = 11 * p;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="${SANS}">
+<style>
+  .walk{animation:walk 14s ease-in-out infinite alternate}
+  @keyframes walk{from{transform:translate(40px,${ground - bh}px)}to{transform:translate(${W - 40 - bw}px,${ground - bh}px)}}
+  .bob{animation:bob .5s steps(1) infinite}
+  @keyframes bob{50%{transform:translateY(-${p / 2}px)}}
+  .la{animation:step .5s steps(1) infinite} .lb{animation:step .5s steps(1) infinite reverse}
+  @keyframes step{50%{opacity:0}}
+  .eye{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+  @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.15)}}
+  .sp{animation:sp 2.4s ease-in-out infinite}
+  @keyframes sp{0%,100%{opacity:0;transform:translateY(0)}50%{opacity:1;transform:translateY(-6px)}}
+</style>
+<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="14" fill="${C.bg}" stroke="${C.line}"/>
+<text x="${W / 2}" y="46" text-anchor="middle" font-size="13" fill="${C.muted}">${t.made} <tspan fill="${C.claude}">Claude Code</tspan>  ·  brewcode.pages.dev</text>
+<line x1="28" y1="${ground + 0.5}" x2="${W - 28}" y2="${ground + 0.5}" stroke="#27272a" stroke-dasharray="2 6"/>
+<g class="walk"><g class="bob" shape-rendering="crispEdges">
+  ${body}
+  <g class="eye">${eyes}</g>
+  <g class="la">${legs([2, 8])}</g><g class="lb">${legs([4, 6])}</g>
+  <text class="sp" x="${bw + 2}" y="-2" font-size="12" fill="${C.claude}">✦</text>
+</g></g>
+</svg>`;
+}
+
+// ---------- README ----------
+const PROFILE = 'https://github.com/Brenollab';
+const BLOB = 'https://github.com/Brenollab/Brenollab/blob/main/';
+function readme(l) {
+  const t = T[l];
+  const flags = Object.keys(T).map(k => `<a href="${k === 'pt' ? PROFILE : BLOB + T[k].readme}"><img src="assets/flag-${k}${k === l ? '-on' : ''}.svg" height="30" alt="${T[k].name}" /></a>`).join('\n');
+  const streak = `https://streak-stats.demolab.com?user=Brenollab&locale=${t.streak}&background=0a0a0a&border=1f1f1f&stroke=1f1f1f&ring=22c55e&fire=22c55e&currStreakNum=fafafa&sideNums=fafafa&currStreakLabel=22c55e&sideLabels=a1a1aa&dates=71717a&border_radius=14&date_format=j%20M%5B%20Y%5D`;
+  const snake = 'https://raw.githubusercontent.com/Brenollab/Brenollab/output/github-snake';
+  return `<!-- gerado por assets/gen.js: edite lá, não aqui -->
+<div align="center">
+
+${flags}
+
+<img src="assets/header-${l}.svg" width="100%" alt="Breno DEV — ${esc(t.bio.join(' '))}" />
+
+<img src="assets/stack-${l}.svg" width="100%" alt="JavaScript, TypeScript, Node.js, React, Python, C#, Shell, Linux, Git, Supabase, Cloudflare, Claude Code, Codex" />
+
+<a href="https://github.com/Brenollab/captacao-Skill"><img src="assets/card-captacao-${l}.svg" width="49%" alt="captacao-Skill" /></a>
+<img src="assets/card-now-${l}.svg" width="49%" alt="${t.now.map(([k, v]) => `${k}: ${esc(v)}`).join(' · ')}" />
+
+<img src="${streak}" alt="streak" />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="${snake}-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="${snake}.svg" />
+  <img alt="snake" src="${snake}-dark.svg" width="100%" />
+</picture>
+
+<a href="https://brewcode.pages.dev/"><img src="assets/footer-${l}.svg" width="100%" alt="${t.made} Claude Code · brewcode.pages.dev" /></a>
+
+</div>
+`;
+}
+
+for (const l of Object.keys(T)) {
+  out(`header-${l}.svg`, header(T[l]));
+  out(`stack-${l}.svg`, stack(T[l]));
+  out(`card-captacao-${l}.svg`, card('captacao-Skill', T[l].captacao, 'JavaScript', '#f1e05a', 'skill'));
+  out(`card-now-${l}.svg`, now(T[l]));
+  out(`footer-${l}.svg`, footer(T[l]));
+  out(`flag-${l}.svg`, flag(l, false));
+  out(`flag-${l}-on.svg`, flag(l, true));
+  fs.writeFileSync(path.join(__dirname, '..', T[l].readme), readme(l));
+}
 console.log('ok');
