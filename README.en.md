@@ -10,7 +10,7 @@
 <img src="assets/stack-en.svg" width="100%" alt="JavaScript, TypeScript, Node.js, React, Python, C#, Shell, Linux, Git, Supabase, Cloudflare, Claude Code, Codex" />
 
 <a href="https://github.com/Brenollab/captacao-Skill"><img src="assets/card-captacao-en.svg" width="49%" alt="captacao-Skill" /></a>
-<img src="assets/card-now-en.svg" width="49%" alt="role: DevOps Developer · building: SaaS &amp; automations · crew: BrewCode — websites &amp; SEO · based: Brazil · UTC-3" />
+<img src="assets/card-info-en.svg" width="49%" alt="role: DevOps Developer · building: SaaS &amp; automations · crew: BrewCode — websites &amp; SEO · based: Brazil · UTC-3" />
 
 <img src="https://streak-stats.demolab.com?user=Brenollab&locale=en&background=0a0a0a&border=1f1f1f&stroke=1f1f1f&ring=22c55e&fire=22c55e&currStreakNum=fafafa&sideNums=fafafa&currStreakLabel=22c55e&sideLabels=a1a1aa&dates=71717a&border_radius=14&date_format=j%20M%5B%20Y%5D" alt="streak" />
 

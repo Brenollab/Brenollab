@@ -161,8 +161,6 @@ function now(t) {
 <style>
   .r{opacity:0;animation:in .5s cubic-bezier(.2,.7,.2,1) forwards}
   @keyframes in{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
-  .cur{animation:blink 1s steps(1) infinite}
-  @keyframes blink{50%{opacity:0}}
   .glow{animation:glow 4s ease-in-out infinite}
   @keyframes glow{0%,100%{stroke-opacity:.15}50%{stroke-opacity:.6}}
 </style>
@@ -171,7 +169,6 @@ function now(t) {
 <text x="24" y="34" font-size="13" fill="${C.green}">~/now</text>
 <text x="${W - 22}" y="34" text-anchor="end" font-family="${SANS}" font-size="11" fill="${C.muted}">info</text>
 ${rows.map(([k, v], i) => `<g class="r" style="animation-delay:${0.2 + i * 0.15}s"><text x="24" y="${60 + i * 20}" font-size="12.5" fill="${C.muted}">${k}</text><text x="112" y="${60 + i * 20}" font-size="12.5" fill="#d4d4d8">${esc(v)}</text></g>`).join('\n')}
-<rect class="cur" x="24" y="${60 + rows.length * 20 - 12}" width="7" height="14" fill="${C.green}"/>
 </svg>`;
 }
 
@@ -261,7 +258,7 @@ ${flags}
 <img src="assets/stack-${l}.svg" width="100%" alt="JavaScript, TypeScript, Node.js, React, Python, C#, Shell, Linux, Git, Supabase, Cloudflare, Claude Code, Codex" />
 
 <a href="https://github.com/Brenollab/captacao-Skill"><img src="assets/card-captacao-${l}.svg" width="49%" alt="captacao-Skill" /></a>
-<img src="assets/card-now-${l}.svg" width="49%" alt="${t.now.map(([k, v]) => `${k}: ${esc(v)}`).join(' · ')}" />
+<img src="assets/card-info-${l}.svg" width="49%" alt="${t.now.map(([k, v]) => `${k}: ${esc(v)}`).join(' · ')}" />
 
 <img src="${streak}" alt="streak" />
 
@@ -281,7 +278,7 @@ for (const l of Object.keys(T)) {
   out(`hero-${l}.svg`, header(T[l]));
   out(`stack-${l}.svg`, stack(T[l]));
   out(`card-captacao-${l}.svg`, card('captacao-Skill', T[l].captacao, 'JavaScript', '#f1e05a', 'skill'));
-  out(`card-now-${l}.svg`, now(T[l]));
+  out(`card-info-${l}.svg`, now(T[l]));
   out(`mascot-${l}.svg`, footer(T[l]));
   out(`flag-${l}.svg`, flag(l, false));
   out(`flag-${l}-on.svg`, flag(l, true));

@@ -2,8 +2,6 @@
 <style>
   .r{opacity:0;animation:in .5s cubic-bezier(.2,.7,.2,1) forwards}
   @keyframes in{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
-  .cur{animation:blink 1s steps(1) infinite}
-  @keyframes blink{50%{opacity:0}}
   .glow{animation:glow 4s ease-in-out infinite}
   @keyframes glow{0%,100%{stroke-opacity:.15}50%{stroke-opacity:.6}}
 </style>
@@ -12,8 +10,7 @@
 <text x="24" y="34" font-size="13" fill="#22c55e">~/now</text>
 <text x="418" y="34" text-anchor="end" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#71717a">info</text>
 <g class="r" style="animation-delay:0.2s"><text x="24" y="60" font-size="12.5" fill="#71717a">role</text><text x="112" y="60" font-size="12.5" fill="#d4d4d8">DevOps Developer</text></g>
-<g class="r" style="animation-delay:0.35s"><text x="24" y="80" font-size="12.5" fill="#71717a">building</text><text x="112" y="80" font-size="12.5" fill="#d4d4d8">SaaS &amp; automatizaciones</text></g>
-<g class="r" style="animation-delay:0.5s"><text x="24" y="100" font-size="12.5" fill="#71717a">crew</text><text x="112" y="100" font-size="12.5" fill="#d4d4d8">BrewCode — sitios y SEO</text></g>
-<g class="r" style="animation-delay:0.6499999999999999s"><text x="24" y="120" font-size="12.5" fill="#71717a">based</text><text x="112" y="120" font-size="12.5" fill="#d4d4d8">Brasil · UTC-3</text></g>
-<rect class="cur" x="24" y="128" width="7" height="14" fill="#22c55e"/>
+<g class="r" style="animation-delay:0.35s"><text x="24" y="80" font-size="12.5" fill="#71717a">building</text><text x="112" y="80" font-size="12.5" fill="#d4d4d8">SaaS &amp; automations</text></g>
+<g class="r" style="animation-delay:0.5s"><text x="24" y="100" font-size="12.5" fill="#71717a">crew</text><text x="112" y="100" font-size="12.5" fill="#d4d4d8">BrewCode — websites &amp; SEO</text></g>
+<g class="r" style="animation-delay:0.6499999999999999s"><text x="24" y="120" font-size="12.5" fill="#71717a">based</text><text x="112" y="120" font-size="12.5" fill="#d4d4d8">Brazil · UTC-3</text></g>
 </svg>
