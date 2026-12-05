@@ -5,7 +5,7 @@
 <a href="https://github.com/Brenollab/Brenollab/blob/main/README.en.md"><img src="assets/flag-en.svg" height="30" alt="English" /></a>
 <a href="https://github.com/Brenollab/Brenollab/blob/main/README.es.md"><img src="assets/flag-es.svg" height="30" alt="Español" /></a>
 
-<img src="assets/header-pt.svg" width="100%" alt="Breno DEV — Sou DevOps Developer, apaixonado por tecnologia e por construir soluções eficientes." />
+<img src="assets/hero-pt.svg" width="100%" alt="Breno DEV — Sou DevOps Developer, apaixonado por tecnologia e por construir soluções eficientes." />
 
 <img src="assets/stack-pt.svg" width="100%" alt="JavaScript, TypeScript, Node.js, React, Python, C#, Shell, Linux, Git, Supabase, Cloudflare, Claude Code, Codex" />
 

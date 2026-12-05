@@ -79,22 +79,12 @@ function header(t) {
   .tw{animation:fade .5s ease-out forwards,tw 3s ease-in-out infinite}
   @keyframes fade{to{opacity:1}}
   @keyframes tw{0%,100%{opacity:1}50%{opacity:.25}}
-  .ring{transform-origin:73px 60px;animation:ping 2s ease-out infinite}
-  @keyframes ping{from{transform:scale(1);opacity:.6}to{transform:scale(3);opacity:0}}
+  .rule{transform-origin:146px 0;animation:rule .9s cubic-bezier(.2,.7,.2,1) .2s both}
+  @keyframes rule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 </style>
-<defs>
-  <linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-  <clipPath id="pill"><rect x="58" y="46" width="186" height="28" rx="14"/></clipPath>
-</defs>
 <rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="14" fill="${C.bg}" stroke="${C.line}"/>
-<g class="up">
-  <rect x="58" y="46" width="186" height="28" rx="14" fill="#111111" stroke="#27272a"/>
-  <circle class="ring" cx="73" cy="60" r="3.5" fill="${C.green}"/>
-  <circle cx="73" cy="60" r="3.5" fill="${C.green}"/>
-  <text x="85" y="64.5" font-family="${MONO}" font-size="12" fill="#d4d4d8" textLength="146" lengthAdjust="spacing">brenollab<tspan fill="${C.green}">@</tspan>brewcode</text>
-  <g clip-path="url(#pill)"><rect x="-60" y="46" width="60" height="28" fill="url(#sh)">
-    <animate attributeName="x" values="-60;-60;250" keyTimes="0;.55;1" dur="4s" repeatCount="indefinite"/></rect></g>
-</g>
+<text x="58" y="66" class="up" font-family="${MONO}" font-size="12" fill="${C.muted}" textLength="76" lengthAdjust="spacing">@brenollab</text>
+<rect class="rule" x="146" y="61.5" width="56" height="1" fill="#3f3f46"/>
 <text x="56" y="130" class="sans up" style="animation-delay:.15s" font-size="54" font-weight="700" fill="${C.text}" letter-spacing="-1.5">Breno DEV</text>
 ${t.bio.map((l, i) => `<text x="58" y="${162 + i * 22}" class="sans up" style="animation-delay:${0.3 + i * 0.1}s" font-size="15" fill="#a1a1aa">${esc(l)}</text>`).join('\n')}
 <text x="56" y="${ty}" class="mono" style="fill:${C.green}">$</text>
@@ -266,7 +256,7 @@ function readme(l) {
 
 ${flags}
 
-<img src="assets/header-${l}.svg" width="100%" alt="Breno DEV — ${esc(t.bio.join(' '))}" />
+<img src="assets/hero-${l}.svg" width="100%" alt="Breno DEV — ${esc(t.bio.join(' '))}" />
 
 <img src="assets/stack-${l}.svg" width="100%" alt="JavaScript, TypeScript, Node.js, React, Python, C#, Shell, Linux, Git, Supabase, Cloudflare, Claude Code, Codex" />
 
@@ -288,7 +278,7 @@ ${flags}
 }
 
 for (const l of Object.keys(T)) {
-  out(`header-${l}.svg`, header(T[l]));
+  out(`hero-${l}.svg`, header(T[l]));
   out(`stack-${l}.svg`, stack(T[l]));
   out(`card-captacao-${l}.svg`, card('captacao-Skill', T[l].captacao, 'JavaScript', '#f1e05a', 'skill'));
   out(`card-now-${l}.svg`, now(T[l]));
