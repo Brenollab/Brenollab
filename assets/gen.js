@@ -49,14 +49,21 @@ function header() {
   .tw{animation:fade .5s ease-out forwards,tw 3s ease-in-out infinite}
   @keyframes fade{to{opacity:1}}
   @keyframes tw{0%,100%{opacity:1}50%{opacity:.25}}
-  .ring{transform-origin:84px 62px;animation:ping 2s ease-out infinite}
+  .ring{transform-origin:73px 60px;animation:ping 2s ease-out infinite}
   @keyframes ping{from{transform:scale(1);opacity:.6}to{transform:scale(3);opacity:0}}
 </style>
+<defs>
+  <linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <clipPath id="pill"><rect x="58" y="46" width="186" height="28" rx="14"/></clipPath>
+</defs>
 <rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="14" fill="${C.bg}" stroke="${C.line}"/>
 <g class="up">
-  <circle class="ring" cx="84" cy="62" r="4" fill="${C.green}"/>
-  <circle cx="84" cy="62" r="4" fill="${C.green}"/>
-  <text x="96" y="67" class="sans" font-size="13" fill="${C.muted}">online · Brasil</text>
+  <rect x="58" y="46" width="186" height="28" rx="14" fill="#111111" stroke="#27272a"/>
+  <circle class="ring" cx="73" cy="60" r="3.5" fill="${C.green}"/>
+  <circle cx="73" cy="60" r="3.5" fill="${C.green}"/>
+  <text x="85" y="64.5" font-family="${MONO}" font-size="12" fill="#d4d4d8" textLength="146" lengthAdjust="spacing">brenollab<tspan fill="${C.green}">@</tspan>brewcode</text>
+  <g clip-path="url(#pill)"><rect x="-60" y="46" width="60" height="28" fill="url(#sh)">
+    <animate attributeName="x" values="-60;-60;250" keyTimes="0;.55;1" dur="4s" repeatCount="indefinite"/></rect></g>
 </g>
 <text x="56" y="132" class="sans up" style="animation-delay:.15s" font-size="54" font-weight="700" fill="${C.text}" letter-spacing="-1.5">Breno DEV</text>
 <text x="58" y="158" class="sans up" style="animation-delay:.3s" font-size="15" fill="${C.muted}">DevOps Developer — tecnologia e soluções eficientes</text>
@@ -68,31 +75,37 @@ ${cells}
 
 // ---------- stack ----------
 function stack() {
+  // logos: simple-icons (CC0), em assets/icons
   const items = [
-    ['JavaScript', '#f1e05a'], ['TypeScript', '#3178c6'], ['Node.js', '#5fa04e'], ['React', '#61dafb'],
-    ['Python', '#3572a5'], ['C#', '#a371f7'], ['Shell', '#89e051'], ['Linux', '#e5e5e5'],
-    ['Git', '#f05032'], ['Supabase', '#3ecf8e'], ['Cloudflare', '#f38020'], ['Claude Code', '#d97757'],
+    ['JavaScript', 'javascript', '#f7df1e'], ['TypeScript', 'typescript', '#3178c6'], ['Node.js', 'nodedotjs', '#5fa04e'],
+    ['React', 'react', '#61dafb'], ['Python', 'python', '#3776ab'], ['C#', 'csharp', '#a371f7'], ['Shell', 'gnubash', '#4eaa25'],
+    ['Linux', 'linux', '#e5e5e5'], ['Git', 'git', '#f05032'], ['Supabase', 'supabase', '#3ecf8e'], ['Cloudflare', 'cloudflare', '#f38020'],
+    ['Claude Code', 'claude', '#d97757'], ['Codex', 'openai', '#e5e5e5'],
   ];
-  const W = 900, pad = 28, h = 30, gap = 10;
-  let x = pad, y = 58, chips = '';
-  items.forEach(([name, col], i) => {
-    const w = 34 + name.length * 7.6;
-    if (x + w > W - pad) { x = pad; y += h + gap; }
-    chips += `<g class="chip" style="animation-delay:${0.1 + i * 0.06}s">
-  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" fill="#111111" stroke="#27272a"/>
-  <circle cx="${x + 15}" cy="${y + h / 2}" r="4" fill="${col}"/>
-  <text x="${x + 26}" y="${y + 19.5}" font-size="13" fill="#d4d4d8">${esc(name)}</text></g>`;
-    x += w + gap;
+  const icon = slug => fs.readFileSync(path.join(__dirname, 'icons', slug + '.svg'), 'utf8').match(/ d="([^"]+)"/)[1];
+  const W = 900, pad = 28, cols = 7, gap = 10, h = 92, top = 56;
+  const w = (W - pad * 2 - gap * (cols - 1)) / cols, step = 0.5;
+  let tiles = '';
+  items.forEach(([name, slug, col], i) => {
+    const r = Math.floor(i / cols), inRow = Math.min(cols, items.length - r * cols);
+    const x = (W - inRow * w - (inRow - 1) * gap) / 2 + (i % cols) * (w + gap), y = top + r * (h + gap);
+    tiles += `<g class="tile" style="animation-delay:${0.1 + i * 0.05}s">
+  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#111111" stroke="#27272a"/>
+  <rect class="hi" style="animation-delay:${(1 + i * step).toFixed(2)}s" x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="none" stroke="${col}"/>
+  <svg x="${x + w / 2 - 15}" y="${y + 18}" width="30" height="30" viewBox="0 0 24 24"><path fill="${col}" d="${icon(slug)}"/></svg>
+  <text x="${x + w / 2}" y="${y + 72}" text-anchor="middle" font-size="12" fill="#a1a1aa">${esc(name)}</text></g>`;
   });
-  const H = y + h + 28;
+  const rows = Math.ceil(items.length / cols), H = top + rows * h + (rows - 1) * gap + 26;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="${SANS}">
 <style>
-  .chip{opacity:0;animation:up .6s cubic-bezier(.2,.7,.2,1) forwards}
+  .tile{opacity:0;animation:up .6s cubic-bezier(.2,.7,.2,1) forwards}
   @keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .hi{stroke-opacity:0;animation:hi ${(items.length * step).toFixed(1)}s ease-in-out infinite}
+  @keyframes hi{0%,100%{stroke-opacity:0}4%{stroke-opacity:.9}14%{stroke-opacity:0}}
 </style>
 <rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="14" fill="${C.bg}" stroke="${C.line}"/>
 <text x="${pad}" y="38" font-size="11" letter-spacing="2" fill="${C.muted}">CORE TECHNOLOGIES</text>
-${chips}
+${tiles}
 </svg>`;
 }
 
@@ -121,8 +134,30 @@ function card(name, desc, lang, langColor, tag) {
 </svg>`;
 }
 
+// ---------- card de info (~/now) ----------
+function now() {
+  const W = 440, H = 140;
+  const rows = [['role', 'DevOps Developer'], ['building', 'SaaS & automações'], ['crew', 'BrewCode — sites e SEO'], ['based', 'Brasil · UTC-3']];
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="${MONO}">
+<style>
+  .r{opacity:0;animation:up .5s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes up{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+  .cur{animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .glow{animation:glow 4s ease-in-out infinite}
+  @keyframes glow{0%,100%{stroke-opacity:.15}50%{stroke-opacity:.6}}
+</style>
+<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="12" fill="${C.bg}" stroke="${C.line}"/>
+<rect class="glow" x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="12" fill="none" stroke="${C.green}" stroke-opacity=".15"/>
+<text x="24" y="34" font-size="13" fill="${C.green}">~/now</text>
+<text x="${W - 22}" y="34" text-anchor="end" font-family="${SANS}" font-size="11" fill="${C.muted}">info</text>
+${rows.map(([k, v], i) => `<g class="r" style="animation-delay:${0.2 + i * 0.15}s"><text x="24" y="${60 + i * 20}" font-size="12.5" fill="${C.muted}">${k}</text><text x="112" y="${60 + i * 20}" font-size="12.5" fill="#d4d4d8">${esc(v)}</text></g>`).join('\n')}
+<rect class="cur" x="24" y="${60 + rows.length * 20 - 12}" width="7" height="14" fill="${C.green}"/>
+</svg>`;
+}
+
 out('header.svg', header());
 out('stack.svg', stack());
 out('card-captacao.svg', card('captacao-Skill', 'Skill do Claude Code que acha sites ruins e manda mensagem no WhatsApp com aprovação.', 'JavaScript', '#f1e05a', 'skill'));
-out('card-brewcode.svg', card('brewcode', 'Coletivo de web: sites, peças visuais e SEO do site entregue.', 'HTML', '#e34c26', 'site'));
+out('card-now.svg', now());
 console.log('ok');

@@ -7,14 +7,21 @@
   .tw{animation:fade .5s ease-out forwards,tw 3s ease-in-out infinite}
   @keyframes fade{to{opacity:1}}
   @keyframes tw{0%,100%{opacity:1}50%{opacity:.25}}
-  .ring{transform-origin:84px 62px;animation:ping 2s ease-out infinite}
+  .ring{transform-origin:73px 60px;animation:ping 2s ease-out infinite}
   @keyframes ping{from{transform:scale(1);opacity:.6}to{transform:scale(3);opacity:0}}
 </style>
+<defs>
+  <linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <clipPath id="pill"><rect x="58" y="46" width="186" height="28" rx="14"/></clipPath>
+</defs>
 <rect x=".5" y=".5" width="899" height="239" rx="14" fill="#0a0a0a" stroke="#1f1f1f"/>
 <g class="up">
-  <circle class="ring" cx="84" cy="62" r="4" fill="#22c55e"/>
-  <circle cx="84" cy="62" r="4" fill="#22c55e"/>
-  <text x="96" y="67" class="sans" font-size="13" fill="#71717a">online · Brasil</text>
+  <rect x="58" y="46" width="186" height="28" rx="14" fill="#111111" stroke="#27272a"/>
+  <circle class="ring" cx="73" cy="60" r="3.5" fill="#22c55e"/>
+  <circle cx="73" cy="60" r="3.5" fill="#22c55e"/>
+  <text x="85" y="64.5" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Consolas, Menlo, monospace" font-size="12" fill="#d4d4d8" textLength="146" lengthAdjust="spacing">brenollab<tspan fill="#22c55e">@</tspan>brewcode</text>
+  <g clip-path="url(#pill)"><rect x="-60" y="46" width="60" height="28" fill="url(#sh)">
+    <animate attributeName="x" values="-60;-60;250" keyTimes="0;.55;1" dur="4s" repeatCount="indefinite"/></rect></g>
 </g>
 <text x="56" y="132" class="sans up" style="animation-delay:.15s" font-size="54" font-weight="700" fill="#fafafa" letter-spacing="-1.5">Breno DEV</text>
 <text x="58" y="158" class="sans up" style="animation-delay:.3s" font-size="15" fill="#71717a">DevOps Developer — tecnologia e soluções eficientes</text>

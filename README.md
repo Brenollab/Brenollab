@@ -2,10 +2,10 @@
 
 <img src="assets/header.svg" width="100%" alt="Breno DEV — DevOps Developer" />
 
-<img src="assets/stack.svg" width="100%" alt="JavaScript, TypeScript, Node.js, React, Python, C#, Shell, Linux, Git, Supabase, Cloudflare, Claude Code" />
+<img src="assets/stack.svg" width="100%" alt="JavaScript, TypeScript, Node.js, React, Python, C#, Shell, Linux, Git, Supabase, Cloudflare, Claude Code, Codex" />
 
 <a href="https://github.com/Brenollab/captacao-Skill"><img src="assets/card-captacao.svg" width="49%" alt="captacao-Skill" /></a>
-<a href="https://brewcode.pages.dev/"><img src="assets/card-brewcode.svg" width="49%" alt="brewcode" /></a>
+<img src="assets/card-now.svg" width="49%" alt="role: DevOps Developer · building: SaaS &amp; automações · crew: BrewCode · based: Brasil" />
 
 <img src="https://streak-stats.demolab.com?user=Brenollab&background=0a0a0a&border=1f1f1f&stroke=1f1f1f&ring=22c55e&fire=22c55e&currStreakNum=fafafa&sideNums=fafafa&currStreakLabel=22c55e&sideLabels=a1a1aa&dates=71717a&border_radius=14&date_format=j%20M%5B%20Y%5D" alt="streak" />
 
