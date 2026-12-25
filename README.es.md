@@ -5,10 +5,12 @@
 
 ### Soy DevOps Developer, apasionado por la tecnología y por crear soluciones eficientes.
 
-SaaS y automatizaciones. Sitios web y SEO en BrewCode. Brasil.
+SaaS y automatizaciones. Sitios web y SEO en BrewCode.
 
-<img src="assets/stack.svg" width="100%" alt="Tecnologías: Go, Rust, TypeScript, JavaScript, Node.js, Python, C#, Supabase, Cloudflare, Linux, Git, Three.js, Blender, Roblox, Claude Code, Codex" />
+<p><img src="assets/stack.svg" width="100%" alt="Tecnologías: Go, Rust, TypeScript, JavaScript, Node.js, Python, Codex, Supabase, Cloudflare, Linux, Git, Three.js, Blender, Roblox, Claude Code, Shell" /></p>
 
-[Português](https://github.com/Brenollab) · [English](https://github.com/Brenollab/Brenollab/blob/main/README.en.md) · **Español**
+<img src="assets/flag-br.svg" height="33" align="absmiddle" alt="" />&nbsp; Brasil
+
+[English](https://github.com/Brenollab) · [Português](https://github.com/Brenollab/Brenollab/blob/main/README.pt.md) · **Español**
 
 </div>

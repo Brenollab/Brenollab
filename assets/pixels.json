@@ -168,25 +168,6 @@
         "....BBBBBB...."
       ]
     },
-    "csharp": {
-      "colors": {"A": "#a97bea", "B": "#7f4fc9", "W": "#faf6eb"},
-      "rows": [
-        "......AA......",
-        "....AAAAAA....",
-        "..AAAAAAAAAA..",
-        ".AAAAAAAAAAAA.",
-        ".AAAAAAAAAAAA.",
-        ".AAWWWAAWAWAA.",
-        ".AWWAAAWWWWWA.",
-        ".BWWBBBBWBWBB.",
-        ".BWWBBBWWWWWB.",
-        ".BBWWWBBWBWBB.",
-        ".BBBBBBBBBBBB.",
-        "..BBBBBBBBBB..",
-        "....BBBBBB....",
-        "......BB......"
-      ]
-    },
     "supabase": {
       "colors": {"A": "#4be3a0", "B": "#249f68"},
       "rows": [
@@ -249,37 +230,37 @@
       "rows": [
         "......AA......",
         ".....AAAA.....",
-        "....AAAAAA....",
-        "...AWWAAAAA...",
-        "..AAWWAAAAAA..",
-        ".AAAWWAAAWWAA.",
-        "AAAAWWAAAWWAAA",
-        "AAAAWWAAAWWAAA",
-        ".AAAWWAAWWAAA.",
-        "..AAWWWWWAAA..",
-        "...AWWWWAAA...",
-        "....WWAAAA....",
+        "....AWAAAA....",
+        "...AAWWWAAA...",
+        "..AAAWWWAAAA..",
+        ".AAAAWWWAAAAA.",
+        "AAAAAAWAWWWWAA",
+        "AAAAAAWAAWWWAA",
+        ".AAAAAWAAWWWA.",
+        "..AAAWWWAAAA..",
+        "...AAWWWAAA...",
+        "....AWWWAA....",
         ".....AAAA.....",
         "......AA......"
       ]
     },
     "threedotjs": {
-      "colors": {"A": "#faf6eb", "B": "#8b91a8"},
+      "colors": {"T": "#8df0b4", "L": "#7f8cff", "R": "#ff7cc8"},
       "rows": [
-        "......AA......",
-        "......AA......",
-        ".....AAAA.....",
-        ".....AAAA.....",
-        "....AAAAAA....",
-        "....AAAAAA....",
-        "..............",
-        "..AA.BBBB.AA..",
-        "..AA.BBBB.AA..",
-        ".AAAA.BB.AAAA.",
-        ".AAAA.BB.AAAA.",
-        "AAAAAA..AAAAAA",
-        "AAAAAA..AAAAAA",
-        ".............."
+        "......TT......",
+        "....TTTTTT....",
+        "..TTTTTTTTTT..",
+        "TTTTTTTTTTTTTT",
+        "LLTTTTTTTTTTRR",
+        "LLLLTTTTTTRRRR",
+        "LLLLLLTTRRRRRR",
+        "LLLLLLLRRRRRRR",
+        "LLLLLLLRRRRRRR",
+        "LLLLLLLRRRRRRR",
+        "LLLLLLLRRRRRRR",
+        "..LLLLLRRRRR..",
+        "....LLLRRR....",
+        "......LR......"
       ]
     },
     "blender": {
@@ -340,22 +321,41 @@
       ]
     },
     "openai": {
-      "colors": {"A": "#faf6eb", "K": "#14151c"},
+      "colors": {"A": "#8fa6ff", "B": "#6a80fb", "C": "#4a5af0", "D": "#2f39c9", "W": "#ffffff"},
       "rows": [
-        "....AAAAAA....",
-        "..AAAAAAAAAA..",
-        ".AAAAAAAAAAAA.",
-        ".AAAAAAAAAAAA.",
-        "AAAKKAAAAAAAAA",
-        "AAAAKKAAAAAAAA",
-        "AAAAAKKAAAAAAA",
-        "AAAAKKAAAAAAAA",
-        "AAAKKAAKKKKAAA",
-        "AAAAAAAKKKKAAA",
-        ".AAAAAAAAAAAA.",
-        ".AAAAAAAAAAAA.",
-        "..AAAAAAAAAA..",
-        "....AAAAAA...."
+        "....AAAAA.....",
+        "..AAAABBBBBB..",
+        ".AABBBBBBBBBB.",
+        ".BBBBBBBBBBBB.",
+        "BBBWWBBBBBBBB.",
+        "BBBBWWBBBBBCCC",
+        "BBBBBWWBCCCCCC",
+        "BBBBWWCCCCCCCC",
+        "BBBWWCCWWWWCCC",
+        ".CCCCCCWWWWCCC",
+        ".CCCCCCCCCCCC.",
+        ".CCCCCCCCCCDD.",
+        "..CCCCCCDDDD..",
+        ".....DDDDD...."
+      ]
+    },
+    "shell": {
+      "colors": {"F": "#8b91a8", "R": "#ff5f57", "Y": "#ffbd2e", "G": "#28c840", "K": "#14151c", "C": "#5af78e"},
+      "rows": [
+        "..............",
+        ".FFFFFFFFFFFF.",
+        "FFRFYFGFFFFFFF",
+        "FFFFFFFFFFFFFF",
+        "FKKKKKKKKKKKKF",
+        "FKCCKKKKKKKKKF",
+        "FKKCCKKKKKKKKF",
+        "FKKKCCKKKKKKKF",
+        "FKKCCKKKKKKKKF",
+        "FKCCKKCCCCKKKF",
+        "FKKKKKKKKKKKKF",
+        "FKKKKKKKKKKKKF",
+        ".FFFFFFFFFFFF.",
+        ".............."
       ]
     }
   }

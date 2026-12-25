@@ -6,7 +6,7 @@ const write = (f, s) => fs.writeFileSync(path.join(__dirname, f), s);
 
 const INK = '#1b1c24', CREAM = '#faf6eb', CORAL = '#fc8868';
 const AVATAR = { K: '#000', H: INK, S: CORAL, M: '#7c1d09', B: '#5a2b16', W: CREAM, U: '#2f74bd' };
-const CAT = { O: '#e08a33', D: '#a8561b', K: INK, W: CREAM, P: '#f2a48f', N: '#d9594c', G: '#c3cf4f' };
+const CAT = { O: '#e08a33', D: '#a8561b', L: '#f9c27a', K: INK, W: CREAM, P: '#f2a48f', N: '#d9594c', G: '#c3cf4f' };
 
 const FONT = {
   A: '01110 10001 10001 11111 10001 10001 10001', B: '11110 10001 10001 11110 10001 10001 11110',
@@ -47,10 +47,10 @@ function text(word, x, y, s, fill) {
   for (const g of glyphs(word)) { d += runs(g, v => v === '1', x, y, s); x += (g[0].length + 1) * s; }
   return `<path fill="${fill}" d="${d}"/>`;
 }
-const svg = (w, h, unit, style, body) =>
+const svg = (w, h, unit, style, body, rx = 2) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w * unit}" height="${h * unit}" shape-rendering="crispEdges">
 <style>${style}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
-<clipPath id="r"><rect width="${w}" height="${h}" rx="2"/></clipPath><g clip-path="url(#r)">${body}</g></svg>\n`;
+<clipPath id="r"><rect width="${w}" height="${h}" rx="${rx}"/></clipPath><g clip-path="url(#r)">${body}</g></svg>\n`;
 
 // ---------- cat: walks there and back, naps, wakes up with a hop ----------
 function catScene() {
@@ -75,7 +75,10 @@ function catScene() {
     '..OODOODOOODWWW',
     '..OOOOOOOOODWWWW',
     '..OOOWWWWOOOWWW'];
-  const tails = [['D', 'D', 'DO', '.O', '.OOO', '..OO'], ['.DD', '.D', '.O', '.O', '.OOO', '..OO']];
+  // She was born with a knot in her tail.
+  const stem = ['...OO..', '....OOO'];
+  const knot = ['D.LL...', 'DOLLO..', '.LDDO..', '.OOLD..'];
+  const restingKnot = ['..LL...', '.OLLO..', '.LDDOOO', '.OOLDOO'], restingTip = ['D', 'D'];
   // Legs start one row under the torso, so no seam shows at fractional sizes.
   const legs = {
     stand: ['..OO.OO...OO.OO', '..OO.OO...OO.OO', '..WW.WW...WW.WW'],
@@ -83,18 +86,19 @@ function catScene() {
     b: ['...OOOO....OOOO', '...OOOO....OOOO', '....WWW.....WWW'],
   };
   const loaf = [
-    ['...OOOOOOOO', '..OODOODOOOD', '.OOODOODOOOD', '.OOODOODOOOD', '.OOOOOOOOOOD', '.DOOOOOOOOOODWWWW', '.DDOOOOOOOOWWWWWWW'],
-    ['....OOOOOO', '..OOOOOOOOO', '..OODOODOOOD', '.OOODOODOOOD', '.OOODOODOOOD', '.OOOOOOOOOOD', '.DOOOOOOOOOODWWWW', '.DDOOOOOOOOWWWWWWW']];
+    ['...OOOOOOOO', '..OODOODOOOD', '.OOODOODOOOD', '.OOODOODOOOD', '.OOOOOOOOOOD', '.OOOOOOOOOOODWWWW', '.OOOOOOOOOOWWWWWWW'],
+    ['....OOOOOO', '..OOOOOOOOO', '..OODOODOOOD', '.OOODOODOOOD', '.OOODOODOOOD', '.OOOOOOOOOOD', '.OOOOOOOOOOODWWWW', '.OOOOOOOOOOWWWWWWW']];
   const draw = (rows, x, y) => sprite(rows, CAT, x, y);
   const swap = (a, b, cls = '') => `<g class="f0 ${cls}">${a}</g><g class="f1 ${cls}">${b}</g>`;
-  const tail = swap(draw(tails[0], 0, 0), draw(tails[1], 0, 0));
+  const tail = `<g class="sway">${draw(knot, -4, 0)}</g>${draw(stem, -4, 4)}`;
+  const napTail = `${draw(restingKnot, -5, 8)}<g class="flick">${draw(restingTip, -5, 9)}</g>`;
   const upright = (feet, mood) => tail + feet + draw(torso, 0, 4) + draw(head(mood), 11, 0);
   const steps = swap(draw(legs.a, 0, 9), draw(legs.b, 0, 9), 'fast'), still = draw(legs.stand, 0, 9);
   const flip = s => `<g transform="matrix(-1 0 0 1 22 0)">${s}</g>`;
 
   // Seconds at which each beat starts.
   const T = { turn: 10, back: 11, stop: 21, lie: 22, sleep: 23.2, wake: 31, hop: 31.5, land: 32.1, end: 33 };
-  const DIST = 80;
+  const DIST = 76;
   const pct = s => `${+(s / T.end * 100).toFixed(3)}%`;
   let style = '', body = '';
   const show = (svg, from, to) => {
@@ -107,9 +111,9 @@ function catScene() {
   show(upright(still, 'grumpy'), T.turn, T.back);
   show(flip(upright(steps, 'grumpy')), T.back, T.stop);
   show(flip(upright(still, 'grumpy')), T.stop, T.lie);
-  show(flip(draw(loaf[0], 0, 5) + draw(head('grumpy'), 11, 2)), T.lie, T.sleep);
-  show(flip(swap(draw(loaf[0], 0, 5), draw(loaf[1], 0, 4), 'slow') + draw(head('shut'), 11, 3)), T.sleep, T.wake);
-  show(flip(draw(loaf[0], 0, 5) + draw(head('wide'), 11, 2)), T.wake, T.hop);
+  show(flip(napTail + draw(loaf[0], 0, 5) + draw(head('grumpy'), 11, 2)), T.lie, T.sleep);
+  show(flip(napTail + swap(draw(loaf[0], 0, 5), draw(loaf[1], 0, 4), 'slow') + draw(head('shut'), 11, 3)), T.sleep, T.wake);
+  show(flip(napTail + draw(loaf[0], 0, 5) + draw(head('wide'), 11, 2)), T.wake, T.hop);
   show(flip(upright(still, 'wide')), T.hop, T.land);
   show(upright(still, 'grumpy'), T.land, T.end);
 
@@ -123,6 +127,8 @@ function catScene() {
   }
   style = `
 .f0{animation:f0 .9s steps(1) infinite}.f1{opacity:0;animation:f1 .9s steps(1) infinite}.fast{animation-duration:.36s}.slow{animation-duration:2.4s}.z{opacity:0}
+.sway{animation:sway 1.6s steps(1) infinite}@keyframes sway{0%,50%{transform:none}25%{transform:translateX(1px)}75%{transform:translateX(-1px)}}
+.flick{animation:flick 2.4s steps(1) infinite}@keyframes flick{0%{transform:none}70%{transform:translateY(-1px)}78%{transform:none}86%{transform:translateY(-1px)}94%{transform:none}}
 @keyframes f0{0%{opacity:1}50%,to{opacity:0}}@keyframes f1{0%{opacity:0}50%,to{opacity:1}}
 .path{animation:path ${T.end}s infinite}
 @keyframes path{0%{transform:none;animation-timing-function:steps(${DIST})}${pct(T.turn)},${pct(T.back)}{transform:translateX(${DIST}px);animation-timing-function:steps(${DIST})}${pct(T.stop)},to{transform:none}}
@@ -188,9 +194,9 @@ ${cat.style}`;
 // ---------- stack as a game inventory ----------
 const STACK = [
   ['go', 'Go'], ['rust', 'Rust'], ['typescript', 'TypeScript'], ['javascript', 'JavaScript'],
-  ['nodedotjs', 'Node.js'], ['python', 'Python'], ['csharp', 'C#'], ['supabase', 'Supabase'],
+  ['nodedotjs', 'Node.js'], ['python', 'Python'], ['openai', 'Codex'], ['supabase', 'Supabase'],
   ['cloudflare', 'Cloudflare'], ['linux', 'Linux'], ['git', 'Git'], ['threedotjs', 'Three.js'],
-  ['blender', 'Blender'], ['roblox', 'Roblox'], ['claude', 'Claude Code'], ['openai', 'Codex'],
+  ['blender', 'Blender'], ['roblox', 'Roblox'], ['claude', 'Claude Code'], ['shell', 'Shell'],
 ];
 function stack() {
   const COLS = 8, SLOT = 17, PAD = 3, TOP = 14, STRIP = 13, SEC = 1.6;
@@ -218,20 +224,35 @@ function stack() {
   return svg(W, H, 6, style, out);
 }
 
+// ---------- flag (the emoji shows as plain "BR" on Windows) ----------
+const FLAG = [
+  'GGGGGGGGGGGGGGG',
+  'GGGGGGGYGGGGGGG',
+  'GGGGGYYYYYGGGGG',
+  'GGGYYYBBBYYYGGG',
+  'GGYYYWWBBBYYYGG',
+  'GYYYYBBWWBYYYYG',
+  'GGYYYBBBBWYYYGG',
+  'GGGYYYBBBYYYGGG',
+  'GGGGGYYYYYGGGGG',
+  'GGGGGGGYGGGGGGG',
+  'GGGGGGGGGGGGGGG'];
+const flag = () => svg(15, 11, 6, '', sprite(FLAG, { G: '#1f9d4d', Y: '#ffd43b', B: '#1f4f9e', W: CREAM }), 0);
+
 // ---------- READMEs ----------
 const REPO = 'https://github.com/Brenollab/Brenollab/blob/main/';
 const LANGS = [
-  { name: 'Português', file: 'README.md', href: 'https://github.com/Brenollab',
-    bio: 'Sou DevOps Developer, apaixonado por tecnologia e por construir soluções eficientes.',
-    now: 'SaaS e automações. Sites e SEO na BrewCode. Brasil.',
-    alt: 'Breno DEV em pixel art, com uma cidade à noite ao fundo e uma gata laranja andando', tools: 'Tecnologias' },
-  { name: 'English', file: 'README.en.md', href: REPO + 'README.en.md',
+  { name: 'English', file: 'README.md', href: 'https://github.com/Brenollab',
     bio: 'I am a DevOps Developer, passionate about technology and building efficient solutions.',
-    now: 'SaaS and automations. Websites and SEO at BrewCode. Brazil.',
+    now: 'SaaS and automations. Websites and SEO at BrewCode.', country: 'Brazil',
     alt: 'Breno DEV in pixel art, with a city at night in the background and an orange cat walking by', tools: 'Technologies' },
+  { name: 'Português', file: 'README.pt.md', href: REPO + 'README.pt.md',
+    bio: 'Sou DevOps Developer, apaixonado por tecnologia e por construir soluções eficientes.',
+    now: 'SaaS e automações. Sites e SEO na BrewCode.', country: 'Brasil',
+    alt: 'Breno DEV em pixel art, com uma cidade à noite ao fundo e uma gata laranja andando', tools: 'Tecnologias' },
   { name: 'Español', file: 'README.es.md', href: REPO + 'README.es.md',
     bio: 'Soy DevOps Developer, apasionado por la tecnología y por crear soluciones eficientes.',
-    now: 'SaaS y automatizaciones. Sitios web y SEO en BrewCode. Brasil.',
+    now: 'SaaS y automatizaciones. Sitios web y SEO en BrewCode.', country: 'Brasil',
     alt: 'Breno DEV en pixel art, con una ciudad de noche al fondo y una gata naranja caminando', tools: 'Tecnologías' },
 ];
 const readme = l => `<!-- Generated by assets/gen.js: edit there, not here -->
@@ -243,7 +264,9 @@ const readme = l => `<!-- Generated by assets/gen.js: edit there, not here -->
 
 ${l.now}
 
-<img src="assets/stack.svg" width="100%" alt="${l.tools}: ${STACK.map(s => s[1]).join(', ')}" />
+<p><img src="assets/stack.svg" width="100%" alt="${l.tools}: ${STACK.map(s => s[1]).join(', ')}" /></p>
+
+<img src="assets/flag-br.svg" height="33" align="absmiddle" alt="" />&nbsp; ${l.country}
 
 ${LANGS.map(o => (o === l ? `**${o.name}**` : `[${o.name}](${o.href})`)).join(' · ')}
 
@@ -252,4 +275,5 @@ ${LANGS.map(o => (o === l ? `**${o.name}**` : `[${o.name}](${o.href})`)).join(' 
 
 write('scene.svg', scene());
 write('stack.svg', stack());
+write('flag-br.svg', flag());
 for (const l of LANGS) write('../' + l.file, readme(l));
