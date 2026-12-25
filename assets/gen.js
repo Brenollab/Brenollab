@@ -6,7 +6,7 @@ const write = (f, s) => fs.writeFileSync(path.join(__dirname, f), s);
 
 const INK = '#1b1c24', CREAM = '#faf6eb', CORAL = '#fc8868';
 const AVATAR = { K: '#000', H: INK, S: CORAL, M: '#7c1d09', B: '#5a2b16', W: CREAM, U: '#2f74bd' };
-const CAT = { O: '#f2913d', D: '#c9631c', K: INK, W: CREAM };
+const CAT = { O: '#f2913d', D: '#c9631c', K: INK, W: CREAM, P: '#f58ca0' };
 
 const FONT = {
   A: '01110 10001 10001 11111 10001 10001 10001', B: '11110 10001 10001 11110 10001 10001 11110',
@@ -87,25 +87,31 @@ function scene() {
   out += `<path fill="#1d3a6b" d="${far}"/><path fill="#111b38" d="${near}"/><g fill="#ffd98a">${win}</g>`;
   out += `<rect y="${GROUND}" width="${W}" height="5" fill="${INK}"/><rect y="${GROUND}" width="${W}" height="1" fill="#3a3c4a"/>`;
 
-  out += text('BRENO', 52, 6, 3, CREAM) + text('DEV', 52, 30, 2, CORAL);
+  out += text('BRENO', 52, 6, 3, CREAM) + text('DEV', 52, 29, 2, CORAL);
 
   const body = [
-    '..............O..O',
-    '..............OOOO',
-    '.............OOKOK',
-    '.............OOOOW',
-    '..OOOOOOOOOOOOOOO.',
-    '..OODOODOODOOOWW..',
-    '..OODOODOODOOOW...',
-    '..OOOOOOOOOOOO....'];
-  const tails = [['O', 'O', 'OO', '.O', '.OO'], ['.O', '.O', 'OO', 'O', 'OOO']];
-  const legs = { stand: ['..OO.O....OO.O....', '..OO.O....OO.O....'], a: ['..O..OO..OO..O....', '.OO...O..O...OO...'], b: ['...OOO....OOO.....', '...O.O.....OO.....'] };
-  const cat = sprite(body, CAT) + tails.map((t, i) => `<g class="f${i}">${sprite(t, CAT)}</g>`).join('');
+    '.............O.....O',
+    '.............OPO.OPO',
+    '.............OODODOO',
+    '.............OKOOOKO',
+    '...ODOODOODOOWWWPWWW',
+    '..OODOODOODOOOWWWWW.',
+    '..OODOODOODOOOWWW...',
+    '..OOOOOOOOOOOOWW....',
+    '..OOOWWWWWWOOOO.....'];
+  const tails = [['D', 'DO', '.O', '.OO', '..OO'], ['.DD', '.O', '.O', '.OO', '..OO']];
+  // First row hides under the body, so no seam shows at fractional sizes.
+  const legs = {
+    stand: ['..OO.OO...OO.OO.....', '..OO.OO...OO.OO.....', '..WW.WW...WW.WW.....'],
+    a: ['..OO..OO..OO.OO.....', '..OO..OO..OO.OO.....', '.WW....WW.WW...WW...'],
+    b: ['...OOOO....OOOO.....', '...OOOO....OOOO.....', '....WWW.....WWW.....'] };
+  const torso = sprite(body, CAT), tail = tails.map((t, i) => `<g class="f${i}">${sprite(t, CAT)}</g>`).join('');
   const stand = sprite(legs.stand, CAT, 0, 8);
   const walk = `<g class="f0 fast">${sprite(legs.a, CAT, 0, 8)}</g><g class="f1 fast">${sprite(legs.b, CAT, 0, 8)}</g>`;
-  out += `<g transform="translate(46 ${GROUND - 10})"><g class="path">
-<g class="right">${cat}<g class="going">${walk}</g><g class="still">${stand}</g></g>
-<g class="left"><g transform="matrix(-1 0 0 1 18 0)">${cat}<g class="going">${walk}</g><g class="still">${stand}</g></g></g></g></g>`;
+  const cat = `${tail}<g class="going">${walk}</g><g class="still">${stand}</g>${torso}`;
+  out += `<g transform="translate(46 ${GROUND - 11})"><g class="path">
+<g class="right">${cat}</g>
+<g class="left"><g transform="matrix(-1 0 0 1 20 0)">${cat}</g></g></g></g>`;
 
   const ax = -4, ay = H - avatar.length;
   out += `<g>${sprite(avatar, AVATAR, ax, ay)}<g class="blink">` +
@@ -130,23 +136,23 @@ function scene() {
 
 // ---------- stack as a game inventory ----------
 const STACK = [
-  ['go', 'Go', '#00add8'], ['rust', 'Rust', '#f0703a'], ['typescript', 'TypeScript', '#4a90e2'], ['javascript', 'JavaScript', '#f7df1e'],
-  ['nodedotjs', 'Node.js', '#6cc24a'], ['python', 'Python', '#ffd43b'], ['csharp', 'C#', '#a97bea'], ['supabase', 'Supabase', '#3ecf8e'],
-  ['cloudflare', 'Cloudflare', '#f6821f'], ['linux', 'Linux', CREAM], ['git', 'Git', '#f05033'], ['threedotjs', 'Three.js', CREAM],
-  ['blender', 'Blender', '#ff9a3c'], ['roblox', 'Roblox', '#d5d8e0'], ['claude', 'Claude Code', '#d97757'], ['openai', 'Codex', CREAM],
+  ['go', 'Go'], ['rust', 'Rust'], ['typescript', 'TypeScript'], ['javascript', 'JavaScript'],
+  ['nodedotjs', 'Node.js'], ['python', 'Python'], ['csharp', 'C#'], ['supabase', 'Supabase'],
+  ['cloudflare', 'Cloudflare'], ['linux', 'Linux'], ['git', 'Git'], ['threedotjs', 'Three.js'],
+  ['blender', 'Blender'], ['roblox', 'Roblox'], ['claude', 'Claude Code'], ['openai', 'Codex'],
 ];
 function stack() {
-  const COLS = 8, SLOT = 26, PAD = 3, TOP = 17, STRIP = 16, SEC = 1.6;
+  const COLS = 8, SLOT = 17, PAD = 3, TOP = 14, STRIP = 13, SEC = 1.6;
   const W = PAD * 2 + COLS * (SLOT + 1) - 1, H = TOP + 2 * (SLOT + 1) - 1 + PAD, total = STACK.length * SEC;
   const at = i => [PAD + (i % COLS) * (SLOT + 1), TOP + Math.floor(i / COLS) * (SLOT + 1)];
   let out = `<rect width="${W}" height="${H}" fill="${INK}"/>`, labels = '';
-  STACK.forEach(([icon, name, color], i) => {
+  STACK.forEach(([icon, name], i) => {
     const [x, y] = at(i);
     out += `<rect x="${x}" y="${y}" width="${SLOT}" height="${SLOT}" fill="#0e0f14"/>` +
       `<path fill="#3a3c4a" d="M${x} ${y + SLOT - 1}h${SLOT}v1h-${SLOT}zM${x + SLOT - 1} ${y}h1v${SLOT}h-1z"/>` +
-      `<path fill="${color}" d="${runs(icons[icon], v => v === '#', x + 3, y + 3)}"/>`;
+      sprite(icons[icon].rows, icons[icon].colors, x + 1, y + 1);
     const label = name.toUpperCase();
-    labels += text(label, Math.round((W - textWidth(label, 1)) / 2), 5 + i * STRIP, 1, CREAM);
+    labels += text(label, Math.round((W - textWidth(label, 1)) / 2), 3 + i * STRIP, 1, CREAM);
   });
   const frame = `M-1 -1h${SLOT + 2}v${SLOT + 2}h-${SLOT + 2}zM1 1v${SLOT - 2}h${SLOT - 2}v-${SLOT - 2}z`;
   out += `<g class="cursor"><path fill="${CREAM}" fill-rule="evenodd" d="${frame}"/></g>` +
@@ -158,7 +164,7 @@ function stack() {
 @keyframes cursor{${STACK.map((_, i) => `${pct(i)}%{transform:translate(${at(i).map(v => v + 'px')})}`).join('')}}
 .labels{animation:labels ${total}s steps(${STACK.length}) infinite}@keyframes labels{to{transform:translateY(-${STACK.length * STRIP}px)}}
 `;
-  return svg(W, H, 4, style, out);
+  return svg(W, H, 6, style, out);
 }
 
 // ---------- READMEs ----------
@@ -167,7 +173,7 @@ const LANGS = [
   { name: 'Português', file: 'README.md', href: 'https://github.com/Brenollab',
     bio: 'Sou DevOps Developer, apaixonado por tecnologia e por construir soluções eficientes.',
     now: 'SaaS e automações. Sites e SEO na BrewCode. Brasil.',
-    alt: 'Breno DEV em pixel art, com uma cidade à noite ao fundo e um gato laranja andando', tools: 'Tecnologias' },
+    alt: 'Breno DEV em pixel art, com uma cidade à noite ao fundo e uma gata laranja andando', tools: 'Tecnologias' },
   { name: 'English', file: 'README.en.md', href: REPO + 'README.en.md',
     bio: 'I am a DevOps Developer, passionate about technology and building efficient solutions.',
     now: 'SaaS and automations. Websites and SEO at BrewCode. Brazil.',
@@ -175,7 +181,7 @@ const LANGS = [
   { name: 'Español', file: 'README.es.md', href: REPO + 'README.es.md',
     bio: 'Soy DevOps Developer, apasionado por la tecnología y por crear soluciones eficientes.',
     now: 'SaaS y automatizaciones. Sitios web y SEO en BrewCode. Brasil.',
-    alt: 'Breno DEV en pixel art, con una ciudad de noche al fondo y un gato naranja caminando', tools: 'Tecnologías' },
+    alt: 'Breno DEV en pixel art, con una ciudad de noche al fondo y una gata naranja caminando', tools: 'Tecnologías' },
 ];
 const readme = l => `<!-- Generated by assets/gen.js: edit there, not here -->
 <div align="center">
