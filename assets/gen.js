@@ -6,7 +6,7 @@ const write = (f, s) => fs.writeFileSync(path.join(__dirname, f), s);
 
 const INK = '#1b1c24', CREAM = '#faf6eb', CORAL = '#fc8868';
 const AVATAR = { K: '#000', H: INK, S: CORAL, M: '#7c1d09', B: '#5a2b16', W: CREAM, U: '#2f74bd' };
-const CAT = { O: '#f2913d', D: '#c9631c', K: INK, W: CREAM, P: '#f58ca0' };
+const CAT = { O: '#e08a33', D: '#a8561b', K: INK, W: CREAM, P: '#f2a48f', N: '#d9594c', G: '#c3cf4f' };
 
 const FONT = {
   A: '01110 10001 10001 11111 10001 10001 10001', B: '11110 10001 10001 11110 10001 10001 11110',
@@ -52,6 +52,86 @@ const svg = (w, h, unit, style, body) =>
 <style>${style}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
 <clipPath id="r"><rect width="${w}" height="${h}" rx="2"/></clipPath><g clip-path="url(#r)">${body}</g></svg>\n`;
 
+// ---------- cat: walks there and back, naps, wakes up with a hop ----------
+function catScene() {
+  const eyes = {
+    grumpy: ['.ODDOOODDO.', '.OGKOOOKGO.'], // heavy eyelids
+    shut: ['.OOOOOOOOO.', '.KKKOOOKKK.'],
+    wide: ['.OGKOOOKGO.', '.OGKOOOKGO.'],
+  };
+  const head = mood => [
+    'O.........O',
+    'OO.......OO',
+    'OPOODODOOPO',
+    '.OPODODOPO.',
+    '.OOOOOOOOO.',
+    ...eyes[mood],
+    '..WOONOOW..',
+    '...WWWWW...'];
+  const torso = [
+    '...OOOOOOOOD',
+    '..OODOODOOODO',
+    '..OODOODOOODOW',
+    '..OODOODOOODWWW',
+    '..OOOOOOOOODWWWW',
+    '..OOOWWWWOOOWWW'];
+  const tails = [['D', 'D', 'DO', '.O', '.OOO', '..OO'], ['.DD', '.D', '.O', '.O', '.OOO', '..OO']];
+  // Legs start one row under the torso, so no seam shows at fractional sizes.
+  const legs = {
+    stand: ['..OO.OO...OO.OO', '..OO.OO...OO.OO', '..WW.WW...WW.WW'],
+    a: ['..OO..OO..OO.OO', '..OO..OO..OO.OO', '.WW....WW.WW...WW'],
+    b: ['...OOOO....OOOO', '...OOOO....OOOO', '....WWW.....WWW'],
+  };
+  const loaf = [
+    ['...OOOOOOOO', '..OODOODOOOD', '.OOODOODOOOD', '.OOODOODOOOD', '.OOOOOOOOOOD', '.DOOOOOOOOOODWWWW', '.DDOOOOOOOOWWWWWWW'],
+    ['....OOOOOO', '..OOOOOOOOO', '..OODOODOOOD', '.OOODOODOOOD', '.OOODOODOOOD', '.OOOOOOOOOOD', '.DOOOOOOOOOODWWWW', '.DDOOOOOOOOWWWWWWW']];
+  const draw = (rows, x, y) => sprite(rows, CAT, x, y);
+  const swap = (a, b, cls = '') => `<g class="f0 ${cls}">${a}</g><g class="f1 ${cls}">${b}</g>`;
+  const tail = swap(draw(tails[0], 0, 0), draw(tails[1], 0, 0));
+  const upright = (feet, mood) => tail + feet + draw(torso, 0, 4) + draw(head(mood), 11, 0);
+  const steps = swap(draw(legs.a, 0, 9), draw(legs.b, 0, 9), 'fast'), still = draw(legs.stand, 0, 9);
+  const flip = s => `<g transform="matrix(-1 0 0 1 22 0)">${s}</g>`;
+
+  // Seconds at which each beat starts.
+  const T = { turn: 10, back: 11, stop: 21, lie: 22, sleep: 23.2, wake: 31, hop: 31.5, land: 32.1, end: 33 };
+  const DIST = 80;
+  const pct = s => `${+(s / T.end * 100).toFixed(3)}%`;
+  let style = '', body = '';
+  const show = (svg, from, to) => {
+    const id = `k${body.split('class="k').length}`;
+    body += `<g class="${id}">${svg}</g>`;
+    style += `.${id}{opacity:${from === T.turn ? 1 : 0};animation:${id} ${T.end}s steps(1) infinite}` +
+      `@keyframes ${id}{0%{opacity:${from ? 0 : 1}}${from ? `${pct(from)}{opacity:1}` : ''}${to < T.end ? `${pct(to)},to{opacity:0}` : 'to{opacity:1}'}}\n`;
+  };
+  show(upright(steps, 'grumpy'), 0, T.turn);
+  show(upright(still, 'grumpy'), T.turn, T.back);
+  show(flip(upright(steps, 'grumpy')), T.back, T.stop);
+  show(flip(upright(still, 'grumpy')), T.stop, T.lie);
+  show(flip(draw(loaf[0], 0, 5) + draw(head('grumpy'), 11, 2)), T.lie, T.sleep);
+  show(flip(swap(draw(loaf[0], 0, 5), draw(loaf[1], 0, 4), 'slow') + draw(head('shut'), 11, 3)), T.sleep, T.wake);
+  show(flip(draw(loaf[0], 0, 5) + draw(head('wide'), 11, 2)), T.wake, T.hop);
+  show(flip(upright(still, 'wide')), T.hop, T.land);
+  show(upright(still, 'grumpy'), T.land, T.end);
+
+  const Z = ['####', '..#.', '.#..', '####'];
+  let zzz = '';
+  for (let i = 0; i < 6; i++) {
+    const from = T.sleep + .6 + i * .95, to = from + 2.2;
+    zzz += `<path class="z z${i}" fill="${CREAM}" d="${runs(Z, v => v === '#', i % 2 ? 0 : -4, -1)}"/>`;
+    style += `.z${i}{animation:z${i} ${T.end}s infinite}@keyframes z${i}{0%,${pct(from)}{opacity:0;transform:none}` +
+      `${pct(from + .01)}{opacity:1;transform:none;animation-timing-function:steps(14)}${pct(to)}{opacity:1;transform:translateY(-14px)}${pct(to + .01)},to{opacity:0;transform:translateY(-14px)}}\n`;
+  }
+  style = `
+.f0{animation:f0 .9s steps(1) infinite}.f1{opacity:0;animation:f1 .9s steps(1) infinite}.fast{animation-duration:.36s}.slow{animation-duration:2.4s}.z{opacity:0}
+@keyframes f0{0%{opacity:1}50%,to{opacity:0}}@keyframes f1{0%{opacity:0}50%,to{opacity:1}}
+.path{animation:path ${T.end}s infinite}
+@keyframes path{0%{transform:none;animation-timing-function:steps(${DIST})}${pct(T.turn)},${pct(T.back)}{transform:translateX(${DIST}px);animation-timing-function:steps(${DIST})}${pct(T.stop)},to{transform:none}}
+.hop{animation:hop ${T.end}s steps(1) infinite}
+@keyframes hop{0%{transform:none}${pct(T.hop)}{transform:translateY(-2px)}${pct(T.hop + .1)}{transform:translateY(-5px)}${pct(T.hop + .4)}{transform:translateY(-3px)}${pct(T.hop + .5)}{transform:translateY(-1px)}${pct(T.land)},to{transform:none}}
+` + style;
+  return { style, body: `<g class="path"><g class="hop">${body}</g></g>${zzz}` };
+}
+
 // ---------- scene ----------
 function scene() {
   const W = 150, H = 60, GROUND = 55;
@@ -89,48 +169,19 @@ function scene() {
 
   out += text('BRENO', 52, 6, 3, CREAM) + text('DEV', 52, 29, 2, CORAL);
 
-  const body = [
-    '.............O.....O',
-    '.............OPO.OPO',
-    '.............OODODOO',
-    '.............OKOOOKO',
-    '...ODOODOODOOWWWPWWW',
-    '..OODOODOODOOOWWWWW.',
-    '..OODOODOODOOOWWW...',
-    '..OOOOOOOOOOOOWW....',
-    '..OOOWWWWWWOOOO.....'];
-  const tails = [['D', 'DO', '.O', '.OO', '..OO'], ['.DD', '.O', '.O', '.OO', '..OO']];
-  // First row hides under the body, so no seam shows at fractional sizes.
-  const legs = {
-    stand: ['..OO.OO...OO.OO.....', '..OO.OO...OO.OO.....', '..WW.WW...WW.WW.....'],
-    a: ['..OO..OO..OO.OO.....', '..OO..OO..OO.OO.....', '.WW....WW.WW...WW...'],
-    b: ['...OOOO....OOOO.....', '...OOOO....OOOO.....', '....WWW.....WWW.....'] };
-  const torso = sprite(body, CAT), tail = tails.map((t, i) => `<g class="f${i}">${sprite(t, CAT)}</g>`).join('');
-  const stand = sprite(legs.stand, CAT, 0, 8);
-  const walk = `<g class="f0 fast">${sprite(legs.a, CAT, 0, 8)}</g><g class="f1 fast">${sprite(legs.b, CAT, 0, 8)}</g>`;
-  const cat = `${tail}<g class="going">${walk}</g><g class="still">${stand}</g>${torso}`;
-  out += `<g transform="translate(46 ${GROUND - 11})"><g class="path">
-<g class="right">${cat}</g>
-<g class="left"><g transform="matrix(-1 0 0 1 20 0)">${cat}</g></g></g></g>`;
+  const cat = catScene();
+  out += `<g transform="translate(46 ${GROUND - 12})">${cat.body}</g>`;
 
   const ax = -4, ay = H - avatar.length;
   out += `<g>${sprite(avatar, AVATAR, ax, ay)}<g class="blink">` +
-    `<path fill="${CORAL}" d="M${ax + 18} ${ay + 20}h8v4h-8zM${ax + 34} ${ay + 21}h5v4h-5z"/>` +
-    `<path fill="${AVATAR.M}" d="M${ax + 18} ${ay + 23}h7v1h-7zM${ax + 34} ${ay + 24}h4v1h-4z"/></g></g>`;
+    `<path fill="${CORAL}" d="M${ax + 18} ${ay + 20}h8v6h-8zM${ax + 33} ${ay + 21}h6v5h-6z"/>` +
+    `<path fill="${AVATAR.M}" d="M${ax + 18} ${ay + 23}h8v1h-8zM${ax + 33} ${ay + 24}h5v1h-5z"/></g></g>`;
 
   const style = `
 .tw{animation:tw 4s steps(2) infinite}@keyframes tw{50%{opacity:.15}}
 .win{animation:win 9s steps(1) infinite}@keyframes win{0%{opacity:1}55%{opacity:0}}
 .blink{opacity:0;animation:blink 5.2s steps(1) infinite}@keyframes blink{0%{opacity:0}94%{opacity:1}97%{opacity:0}}
-.f1{opacity:0}.f0{animation:f0 .9s steps(1) infinite}.f1{animation:f1 .9s steps(1) infinite}.fast{animation-duration:.36s}
-@keyframes f0{0%{opacity:1}50%{opacity:0}}@keyframes f1{0%{opacity:0}50%{opacity:1}}
-.path{animation:path 26s infinite}
-@keyframes path{0%{transform:none;animation-timing-function:steps(82)}40%,50%{transform:translateX(82px);animation-timing-function:steps(82)}90%,to{transform:none}}
-.left,.going{opacity:0}.right{animation:right 26s steps(1) infinite}.left{animation:left 26s steps(1) infinite}
-@keyframes right{0%{opacity:1}50%{opacity:0}}@keyframes left{0%{opacity:0}50%{opacity:1}}
-.going{animation:going 26s steps(1) infinite}.still{animation:still 26s steps(1) infinite}
-@keyframes going{0%{opacity:1}40%{opacity:0}50%{opacity:1}90%{opacity:0}}@keyframes still{0%{opacity:0}40%{opacity:1}50%{opacity:0}90%{opacity:1}}
-`;
+${cat.style}`;
   return svg(W, H, 6, style, out);
 }
 
