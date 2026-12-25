@@ -6,7 +6,7 @@ const write = (f, s) => fs.writeFileSync(path.join(__dirname, f), s);
 
 const INK = '#1b1c24', CREAM = '#faf6eb', CORAL = '#fc8868';
 const AVATAR = { K: '#000', H: INK, S: CORAL, M: '#7c1d09', B: '#5a2b16', W: CREAM, U: '#2f74bd' };
-const CAT = { O: '#e08a33', D: '#a8561b', L: '#f9c27a', K: INK, W: CREAM, P: '#f2a48f', N: '#d9594c', G: '#c3cf4f' };
+const CAT = { O: '#e08a33', D: '#a8561b', K: INK, W: CREAM, P: '#f2a48f', N: '#d9594c', G: '#c3cf4f' };
 
 const FONT = {
   A: '01110 10001 10001 11111 10001 10001 10001', B: '11110 10001 10001 11110 10001 10001 11110',
@@ -75,10 +75,8 @@ function catScene() {
     '..OODOODOOODWWW',
     '..OOOOOOOOODWWWW',
     '..OOOWWWWOOOWWW'];
-  // She was born with a knot in her tail.
-  const stem = ['...OO..', '....OOO'];
-  const knot = ['D.LL...', 'DOLLO..', '.LDDO..', '.OOLD..'];
-  const restingKnot = ['..LL...', '.OLLO..', '.LDDOOO', '.OOLDOO'], restingTip = ['D', 'D'];
+  const tailBase = ['.OOO...', '..OOOO.', '...OOOO'], tailMid = ['.OO'], tailTip = ['.DD', '.DD'];
+  const napTail = ['..OOOOO', '..OOOOO'], napTip = ['DD', 'DD'];
   // Legs start one row under the torso, so no seam shows at fractional sizes.
   const legs = {
     stand: ['..OO.OO...OO.OO', '..OO.OO...OO.OO', '..WW.WW...WW.WW'],
@@ -90,8 +88,8 @@ function catScene() {
     ['....OOOOOO', '..OOOOOOOOO', '..OODOODOOOD', '.OOODOODOOOD', '.OOODOODOOOD', '.OOOOOOOOOOD', '.OOOOOOOOOOODWWWW', '.OOOOOOOOOOWWWWWWW']];
   const draw = (rows, x, y) => sprite(rows, CAT, x, y);
   const swap = (a, b, cls = '') => `<g class="f0 ${cls}">${a}</g><g class="f1 ${cls}">${b}</g>`;
-  const tail = `<g class="sway">${draw(knot, -4, 0)}</g>${draw(stem, -4, 4)}`;
-  const napTail = `${draw(restingKnot, -5, 8)}<g class="flick">${draw(restingTip, -5, 9)}</g>`;
+  const tail = `${draw(tailBase, -4, 3)}<g class="sway">${draw(tailMid, -4, 2)}<g class="sway late">${draw(tailTip, -4, 0)}</g></g>`;
+  const resting = `${draw(napTail, -5, 10)}<g class="flick">${draw(napTip, -5, 10)}</g>`;
   const upright = (feet, mood) => tail + feet + draw(torso, 0, 4) + draw(head(mood), 11, 0);
   const steps = swap(draw(legs.a, 0, 9), draw(legs.b, 0, 9), 'fast'), still = draw(legs.stand, 0, 9);
   const flip = s => `<g transform="matrix(-1 0 0 1 22 0)">${s}</g>`;
@@ -111,9 +109,9 @@ function catScene() {
   show(upright(still, 'grumpy'), T.turn, T.back);
   show(flip(upright(steps, 'grumpy')), T.back, T.stop);
   show(flip(upright(still, 'grumpy')), T.stop, T.lie);
-  show(flip(napTail + draw(loaf[0], 0, 5) + draw(head('grumpy'), 11, 2)), T.lie, T.sleep);
-  show(flip(napTail + swap(draw(loaf[0], 0, 5), draw(loaf[1], 0, 4), 'slow') + draw(head('shut'), 11, 3)), T.sleep, T.wake);
-  show(flip(napTail + draw(loaf[0], 0, 5) + draw(head('wide'), 11, 2)), T.wake, T.hop);
+  show(flip(resting + draw(loaf[0], 0, 5) + draw(head('grumpy'), 11, 2)), T.lie, T.sleep);
+  show(flip(resting + swap(draw(loaf[0], 0, 5), draw(loaf[1], 0, 4), 'slow') + draw(head('shut'), 11, 3)), T.sleep, T.wake);
+  show(flip(resting + draw(loaf[0], 0, 5) + draw(head('wide'), 11, 2)), T.wake, T.hop);
   show(flip(upright(still, 'wide')), T.hop, T.land);
   show(upright(still, 'grumpy'), T.land, T.end);
 
@@ -128,6 +126,7 @@ function catScene() {
   style = `
 .f0{animation:f0 .9s steps(1) infinite}.f1{opacity:0;animation:f1 .9s steps(1) infinite}.fast{animation-duration:.36s}.slow{animation-duration:2.4s}.z{opacity:0}
 .sway{animation:sway 1.6s steps(1) infinite}@keyframes sway{0%,50%{transform:none}25%{transform:translateX(1px)}75%{transform:translateX(-1px)}}
+.late{animation-delay:.2s}
 .flick{animation:flick 2.4s steps(1) infinite}@keyframes flick{0%{transform:none}70%{transform:translateY(-1px)}78%{transform:none}86%{transform:translateY(-1px)}94%{transform:none}}
 @keyframes f0{0%{opacity:1}50%,to{opacity:0}}@keyframes f1{0%{opacity:0}50%,to{opacity:1}}
 .path{animation:path ${T.end}s infinite}
