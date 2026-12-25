@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="30" viewBox="0 0 64 30" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Consolas, Menlo, monospace">
-<style>.bar{transform-origin:32px 0;animation:bar .6s cubic-bezier(.2,.7,.2,1) .2s both}@keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}</style>
-<defs><clipPath id="f"><rect width="22" height="15" rx="3"/></clipPath></defs>
-<g opacity="0.4">
-  <g transform="translate(10 8.25) scale(.9)" clip-path="url(#f)"><rect width="22" height="15" fill="#aa151b"/><rect y="3.75" width="22" height="7.5" fill="#f1bf00"/></g>
-  <text x="36" y="18.5" font-size="12" font-weight="600" letter-spacing="1" fill="#71717a">ES</text>
-</g>
-
-</svg>
